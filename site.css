@@ -70,3 +70,15 @@ body{background:radial-gradient(ellipse at 82% 4%,#323551 0%,transparent 34rem),
   .top-with-login .site-nav{grid-area:nav;justify-content:space-between;flex-wrap:wrap}
   .top-with-login .owner-entry{grid-area:login}
 }
+
+/* Shared navigation: readable labels, a stable login position, one current page. */
+.top-with-login .site-nav{align-items:stretch;gap:clamp(.15rem,1vw,.65rem)}
+.top-with-login .site-nav a,.top-with-login .owner-entry{display:flex;align-items:center;justify-content:center;min-height:44px}
+.top-with-login .site-nav a{padding:.35rem .55rem;border-bottom:2px solid transparent;text-align:center;line-height:1.2}
+.top-with-login .site-nav a[aria-current="page"]{border-bottom-color:var(--jade);font-weight:750}
+.top-with-login .site-nav a:focus-visible,.top-with-login .owner-entry:focus-visible,.top-with-login .brand:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+@media(max-width:680px){
+ .top-with-login .site-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.15rem;width:100%;margin-top:.25rem}
+ .top-with-login .site-nav a{font-size:.875rem;padding:.3rem .16rem}
+}
+@media(max-width:360px){.top-with-login .site-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
