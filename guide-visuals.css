@@ -1,0 +1,27 @@
+/* Comparison views: all artwork is an explanatory illustration, not gameplay footage. */
+.shot .wmv-layer{position:absolute;inset:0;pointer-events:none;color:#f5ecdf;font-family:inherit}
+.shot[data-wmv="neutral"] .terrain-view,.shot[data-wmv="diagram"] .terrain-view{filter:brightness(.58) saturate(.56)}
+.wmv-layer.wmv-schema{background:linear-gradient(128deg,#101928f5,#202e44af 60%,#0a1422c7);color:var(--wmv-tone,#8ad8bf)}
+.wmv-layer.wmv-schema[data-side="after"]{background:linear-gradient(128deg,#101c2aeb,#25444abd 62%,#122833c7)}
+.wmv-layer .wmv-tracks,.wmv-layer .wmv-track,.wmv-layer .wmv-symbol{position:absolute;inset:0;width:100%;height:100%}
+.wmv-layer .wmv-tracks{opacity:.55}
+.wmv-emblem{position:absolute;left:8%;top:23%;width:clamp(36px,8.5%,72px);aspect-ratio:1;display:grid;place-items:center;border:1px solid currentColor;border-radius:.72rem;background:#111b2be8;box-shadow:0 12px 30px #03091680}
+.wmv-schema[data-side="after"] .wmv-emblem{left:auto;right:8%;background:#213c45;box-shadow:0 0 24px #70c4af40}
+.wmv-icon{width:63%;height:63%;color:inherit}
+.wmv-schema-label{position:absolute;left:8%;top:51%;width:38%;display:grid;align-content:start;gap:clamp(1px,.5vw,7px);line-height:1.13}
+.wmv-schema[data-side="after"] .wmv-schema-label{left:auto;right:8%;text-align:right}
+.wmv-schema-label small,.wmv-status{font-size:clamp(.65rem,1.3vw,.82rem);font-weight:650;line-height:1.14;overflow-wrap:anywhere}
+.wmv-schema-label b{color:#f7ecdb;font-weight:720;font-size:clamp(.78rem,2.1vw,1.34rem);overflow-wrap:anywhere}
+.wmv-status{color:#e6e9f1;opacity:.92}
+.wmv-box{position:absolute;display:grid;gap:.22rem;padding:.38em .64em;color:#e8f5ee;background:#111c2dec;border:1px solid #76968f;border-radius:.48em;box-shadow:0 9px 22px #080e1980;font-size:clamp(.63rem,1.62vw,.96rem);line-height:1.2;max-width:45%;overflow-wrap:anywhere}
+.wmv-box strong{color:#f2d896}
+.wmv-box.wmv-tag{top:26%;left:57%}
+.wmv-box.wmv-panel{top:38%;left:8%}
+.shot.after .wmv-box.wmv-panel{left:auto;right:8%;text-align:right;border-color:#95d8c0;background:#183331ee}
+.shot.after .wmv-box.wmv-panel-gold{border-color:#e8c588;background:#3e3024ee}
+.wmv-box.wmv-motion-old{opacity:.65;transform:scale(.78)}
+.wmv-hud-left{top:25%;left:12%}.wmv-hud-right{top:25%;right:7%}.wmv-tool{bottom:11%;left:8%}.shot.after .wmv-tool{left:auto;right:8%}
+.wmv-inventory{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-width:100%}
+.wmv-inventory i{font-style:normal;display:grid;place-items:center;min-width:clamp(12px,2.35vw,22px);aspect-ratio:1;border:1px solid #938d92;background:#40475b;color:#f7d185}
+.after .wmv-inventory i{background:#203a3c;border-color:#688e8a}
+@media(max-width:440px){.wmv-emblem{top:25%}.wmv-schema-label{top:52%}.wmv-box{max-width:39%}}
