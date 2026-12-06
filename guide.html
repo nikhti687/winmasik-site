@@ -18,6 +18,13 @@ body{background:radial-gradient(ellipse at 86% 16%,#30304780,transparent 32rem),
 @media(min-width:861px){.catalog{position:sticky;top:.7rem}.detail{position:static}}
 @media(max-width:860px){.catalog .tabs{display:none}.catalog .module-list{max-height:12rem}.card-nav a{margin-left:0}}
 @media(max-width:560px){.param-list{grid-template-columns:1fr}.guide-article-controls button{flex:1}.card-nav button,.card-nav a{padding:.38rem .5rem}.catalog select,.parameters input,.catalog input{font-size:16px}}
+
+.onstage{touch-action:pan-y}
+.empty-card{padding:clamp(1rem,3vw,2rem);align-self:start}.empty-card h2{margin:0 0 .45rem;font-size:1.55rem}.empty-card p{color:var(--muted);max-width:49ch}.list-empty{padding:.35rem 0}.list-empty button,.path-link{color:var(--jade);font:inherit;text-decoration:underline;text-underline-offset:.2em}.list-empty button{border:1px solid #495873;border-radius:.45rem;background:#1b2232;min-height:44px;padding:.3rem .6rem;cursor:pointer;margin:.2rem .35rem .2rem 0}.module-list a[aria-current="true"]::after{content:"Открыто";font-size:.72rem;color:var(--gold);font-weight:650;margin-top:.18rem}
+.game-path{border-left:2px solid var(--jade);background:#202a39;padding:.5rem .7rem;border-radius:0 .45rem .45rem 0;font-size:.88rem;margin:.75rem 0 .4rem;color:#e6edf7}.game-path strong{color:var(--jade);margin-right:.45rem}.compare-intro{margin:.25rem 0 .55rem;color:var(--muted);font-size:.88rem}.compare-intro strong{color:var(--jade)}.preset-table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.6rem 0 1rem}.preset-table caption{text-align:left;font-weight:750;margin:0 0 .45rem}.preset-table th,.preset-table td{border-bottom:1px solid #45516a;padding:.42rem .25rem;text-align:left;overflow-wrap:anywhere;line-height:1.38}.preset-table thead th{color:#f9d79a}.preset-table tbody th{color:var(--jade)}
+.voice-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:.65rem 0}.voice-steps li{background:#1b2837;border:1px solid #52627a;border-top:2px solid var(--jade);padding:.65rem;border-radius:.45rem;min-width:0}.voice-steps b,.voice-steps small{display:block}.voice-steps small{color:var(--muted);margin-top:.25rem}
+@media(max-width:860px){#main[data-guide-view="list"] .detail,#main[data-guide-view="list"] .empty-card{display:none!important}#main[data-guide-view="card"] .catalog,#main[data-guide-view="card"] .guide-intro,#main[data-guide-view="card"] .featured,#main[data-guide-view="card"] .help-cards{display:none!important}#main[data-guide-view="card"] .atlas{margin-top:.85rem}.catalog .module-list{max-height:min(56vh,25rem)}}
+@media(max-width:510px){.voice-steps{grid-template-columns:1fr}}
 </style><link rel="stylesheet" href="guide-visuals.css"></head>
 <body><a class="skip" href="#main">К содержанию</a>
 <header class="wrap top top-with-login">
@@ -35,16 +42,16 @@ body{background:radial-gradient(ellipse at 86% 16%,#30304780,transparent 32rem),
 <nav class="featured" aria-label="Быстрые примеры"><span>Попробуй:</span><a href="#Fog">Туман</a><a href="#Zoom">Приближение</a><a href="#HudEditor">HUD</a><a href="#Crosshair">Прицел</a><a href="#Shaders">Шейдеры</a></nav>
 <div class="atlas"><aside class="panel catalog" id="catalog" tabindex="-1" aria-label="Каталог модулей"><div class="catalog-intro"><h2>Разделы и модули</h2><p>Выбери раздел или начни вводить название.</p></div><label for="q">Поиск по модулям</label><input id="q" type="search" placeholder="Например: туман, HUD, Zoom" autocomplete="off" spellcheck="false"><label for="category">Раздел</label><select id="category"></select><div id="tabs" class="tabs" role="group" aria-label="Быстрый выбор раздела"></div><div class="results-head"><span id="count" role="status"></span><span>RU / EN</span></div><div class="module-list" id="list" aria-label="Список модулей"></div></aside>
 <article class="panel detail" id="detail" tabindex="-1" aria-labelledby="name">
-<div class="card-nav" role="group" aria-label="Содержимое карточки"><button type="button" id="view-demo" aria-controls="comparison" aria-pressed="true">До и после</button><button type="button" id="view-settings" aria-controls="parameters" aria-pressed="false">Настройки</button><a href="#catalog" id="back-catalog">↑ К списку</a></div><div class="detail-head"><div class="detail-tag"><span id="group"></span><span id="card-format" class="mode-help"></span></div><h2 id="name"></h2><span class="detail-original" id="original"></span><p id="description"></p></div>
-<figure class="compare" id="comparison"><div class="stage" id="stage"><div class="shot" id="before" aria-hidden="true"><div class="terrain-view"></div><div class="fx"></div><div class="overlay"></div></div><div class="shot after" id="after" aria-hidden="true"><div class="terrain-view"></div><div class="fx"></div><div class="overlay"></div></div><span class="level pre" aria-hidden="true">ДО</span><span class="level post" aria-hidden="true">ПОСЛЕ</span><div class="divider" aria-hidden="true"><span>‹ ›</span></div><input id="surface" class="onstage" type="range" min="0" max="100" value="50" tabindex="-1" aria-hidden="true"></div>
-<div class="ctrl"><button type="button" data-value="100">До</button><input id="range" type="range" min="0" max="100" value="50" aria-label="Сравнить до и после"><button type="button" data-value="0">После</button><button type="button" data-value="50" aria-label="Поровну">50/50</button></div><figcaption class="guide-caption note" id="caption"></figcaption></figure>
+<div class="card-nav" role="group" aria-label="Содержимое карточки"><button type="button" id="view-demo" aria-controls="comparison" aria-pressed="true">До и после</button><button type="button" id="view-settings" aria-controls="parameters" aria-pressed="false">Настройки</button><a href="#catalog" id="back-catalog">↑ К списку</a></div><div class="detail-head"><div class="detail-tag"><span id="group"></span><span id="card-format" class="mode-help"></span></div><h2 id="name"></h2><span class="detail-original" id="original"></span><p id="description"></p><div id="game-path" class="game-path" hidden></div></div>
+<figure class="compare" id="comparison"><p class="compare-intro" id="compare-intro"></p><div id="specific-preview" hidden></div><div class="stage" id="stage"><div class="shot" id="before" aria-hidden="true"><div class="terrain-view"></div><div class="fx"></div><div class="overlay"></div></div><div class="shot after" id="after" aria-hidden="true"><div class="terrain-view"></div><div class="fx"></div><div class="overlay"></div></div><span class="level pre" aria-hidden="true">ДО</span><span class="level post" aria-hidden="true">ПОСЛЕ</span><div class="divider" aria-hidden="true"><span>‹ ›</span></div><input id="surface" class="onstage" type="range" min="0" max="100" value="50" tabindex="-1" aria-hidden="true"></div>
+<div class="ctrl" id="compare-controls"><button type="button" data-value="100">До</button><input id="range" type="range" min="0" max="100" value="50" aria-label="Сравнить до и после"><button type="button" data-value="0">После</button><button type="button" data-value="50" aria-label="Поровну">50/50</button></div><figcaption class="guide-caption note" id="caption"></figcaption></figure>
 <section class="parameters" id="parameters" aria-labelledby="param-title" hidden>
 <h3 id="param-title">Настройки в сборке №15</h3><p class="parameter-intro">Справочник не меняет игру. Значения указаны только там, где их удалось сверить.</p>
-<div id="param-find"><label for="param-q">Найти настройку в карточке</label><input id="param-q" type="search" spellcheck="false" placeholder="Название или описание"></div>
+<div id="settings-extra" hidden></div><div id="param-find"><label for="param-q">Найти настройку в карточке</label><input id="param-q" type="search" spellcheck="false" placeholder="Название или описание"></div>
 <p class="param-count" id="param-count" role="status"></p><div id="param-list"></div><p class="note">Общие действия, если они доступны: включение, выключение и назначение горячей клавиши находятся в карточке модуля в игре.</p>
 </section>
 <nav class="guide-article-controls" aria-label="Соседние карточки"><button type="button" id="previous">‹ Предыдущий</button><button type="button" id="next">Следующий ›</button></nav>
-</article></div>
+</article><section class="panel empty-card" id="card-empty" hidden aria-labelledby="card-empty-title"><h2 id="card-empty-title"></h2><p id="card-empty-copy"></p></section></div>
 <section class="help-cards" aria-label="Частые вопросы"><details class="panel"><summary>Где найти настройку в игре?</summary><p>Открой меню WinMasikDLC и введи название из карточки в поиск. Отдельные инструменты находятся в оформлении, редакторе HUD или настройках графики.</p></details><details class="panel"><summary>Почему в игре выглядит иначе?</summary><p>На сайте иллюстрации и схемы, не кадры из игры. Результат зависит от мира, настроек и, для шейдеров, от выбранного пакета.</p></details><details class="panel"><summary>Что учитывать на сервере?</summary><p>Сначала проверь правила сервера. Карточка описывает назначение функции, но не обещает совместимость. Для первых проб используй свой одиночный мир.</p></details></section>
 <noscript><p>Для интерактивного справочника нужен JavaScript. <a href="interface.html">Открыть обзор интерфейса</a>.</p></noscript>
 </main><footer class="wrap footer"><a class="brand" href="index.html" aria-label="WinMasikDLC, главная"><img class="crest" src="mark.svg" width="32" height="32" alt=""><img src="wordmark.svg" width="132" height="17" alt=""></a><span>Справка по тестовой сборке №15</span></footer>
@@ -61,27 +68,95 @@ const formatLabels={scene:'Иллюстрация эффекта',diagram:'Сх�
 const norm=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
 const subjects={CustomAmbience:['ambience','Другое время суток и освещение'],Fog:['fog','Дымка смягчает дальние планы'],Zoom:['zoom','Крупнее за счёт изменения угла обзора'],Crosshair:['crosshair','Контур и цвет прицела меняются'],FullBright:['bright','Тёмные области становятся светлее'],Shaders:['shaders','Пример: более мягкий свет и контраст'],Hud:['hud','На экране появляются информационные блоки'],HudEditor:['hud','Виджеты имеют своё положение и фон'],Waypoints:['waypoint','Появляется указатель на сохранённое место'],Particles:['particles','Показан пример дополнительных частиц'],DamageParticles:['particles','Показан условный эффект попадания'],JumpEffect:['particles','Показан условный эффект прыжка'],HitFX:['particles','Показан условный эффект попадания'],Aspect:['aspect','Меняются пропорции кадра'],GraphicsPresets:['graphics','Схематичное изменение дальнего плана'],Palette:['palette','Акцент меню меняется без перекраски мира']};
 const uiCards={WinMasikVoice:['F8 · ожидание','F8 · распознавание команды'],Profiles:['Набор «По умолчанию»','Набор «Вечер»'],Keybinds:['Действие без клавиши','Меню · Shift'],MenuMotion:['Меню скрыто','Меню полностью открыто'],ClickGui:['Игровой экран','Меню · поиск и категории'],BetterChat:['Обычный чат','Чат · локальное оформление'],BetterTab:['Обычный список','Список · локальное оформление'],BetterInventory:['Обычный экран','Инвентарь · локальное оформление']};
-let group='All', selected='', currentPanel='demo', visibleRows=[];const byId=new Map(rows.map(r=>[r[0],r]));
+let group='All', selected='', currentPanel='demo', mode='list', visibleRows=[];const byId=new Map(rows.map(r=>[r[0],r]));
 const node=(tag,t,c)=>{const a=document.createElement(tag);if(t)a.textContent=t;if(c)a.className=c;return a};
 const browsable=$('#list'), search=$('#q'), ranges=[$('#range'),$('#surface')];
 const known=()=>{try{return decodeURIComponent(location.hash.slice(1));}catch{return ''}};
+const mobile=window.matchMedia('(max-width:860px)');
+const routeData={
+ Fog:['Атмосфера мира → Туман → Дальность отрисовки','Первое число задаёт начало дистанционного тумана, второе — его дальнюю границу. По умолчанию 12 и 56, допустимый диапазон 0–1024.','CustomAmbience'],
+ CustomAmbience:['Визуал → Атмосфера мира','Включи нужную группу: например, «Туман» или «Время». Остальные группы можно оставить без изменений.','Fog'],
+ Crosshair:['Визуал → Прицел → Режим','У круга и перекрестия CS2 разные настройки. Толщина линии перекрестия относится к режиму CS2.'],
+ Zoom:['Визуал → Приближение → Угол обзора','Чем меньше угол, тем крупнее видны дальние детали. В чистой конфигурации целевой угол 30, диапазон 10–150.'],
+ HudEditor:['Редактор HUD → Виджет → Размер','Размер относится к выбранному виджету: например, у счётчика кадров исходный размер 100%, диапазон 75–150%. После изменения сохрани раскладку.'],
+ GraphicsPresets:['Настройки графики → Применить набор','Каждый набор меняет одновременно три параметра. «FPS» — название набора, не результат замера.'],
+ Shaders:['Шейдеры → Разрешить шейдеры → Пакет','Нужен Iris. Если шейдеры разрешены, но пакет не активен, проверь выбор пакета. Внешний вид зависит от самого пакета.'],
+ WinMasikVoice:['Визуал → Голосовое управление → F8','Модуль выключен по умолчанию. F8 фиксирована, запись команды длится до шести секунд. Работа микрофона ещё не подтверждена на Windows.'],
+ Particles:['Визуал → Частицы','Сравнивай один и тот же момент эффекта на контрастном фоне. Иллюстрация ниже условная.']
+};
+const presets=[['FPS','8','Минимум','Выкл.'],['Баланс','12','Уменьшены','Вкл.'],['Картинка','20','Все','Вкл.']];
+function presetTable(){
+ const t=node('table','','preset-table'), caption=node('caption','Что меняет каждый набор'), head=node('thead'), tr=node('tr'), body=node('tbody');
+ for(const x of ['Набор','Дальность, чанки','Частицы','Тени']){const th=node('th',x);th.scope='col';tr.append(th);}
+ head.append(tr);t.append(caption,head,body);
+ for(const [name,...values] of presets){const row=node('tr'), th=node('th',name);th.scope='row';row.append(th,...values.map(x=>node('td',x)));body.append(row);}
+ return t;
+}
+function voiceSteps(){
+ const list=node('ol','','voice-steps');
+ for(const [title,copy] of [['1. Удержи F8','В мире с включённым модулем и закрытым меню.'],['2. Скажи команду','Например: «Покажи координаты». Затем отпусти F8.'],['3. Смотри на HUD','Если команда распознана, появятся координаты. Если нет, виджет не изменится.']]){
+  const li=node('li');li.append(node('b',title),node('small',copy));list.append(li);}
+ return list;
+}
+function routeDetail(id){
+ const p=$('#game-path'), extra=$('#settings-extra'), specific=$('#specific-preview'), info=routeData[id];
+ p.replaceChildren();p.hidden=!info;extra.replaceChildren();extra.hidden=id!=='GraphicsPresets';specific.replaceChildren();specific.hidden=!['GraphicsPresets','WinMasikVoice'].includes(id);
+ for(const el of [$('#stage'),$('#compare-controls')])el.hidden=!specific.hidden;
+ if(info){
+  p.append(node('strong','Где в игре:'),node('span',info[0]));
+  const tip=node('div',info[1]);p.append(tip);
+  if(info[2]){const a=node('a',info[2]==='Fog'?'Отдельная карточка тумана':'Открыть «Атмосферу мира»','path-link');a.href='#'+info[2];
+   a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openCard(info[2],{panel:'settings'});});p.append(a);}
+ }
+ if(id==='GraphicsPresets'){extra.append(presetTable());specific.append(presetTable());}
+ if(id==='WinMasikVoice')specific.append(voiceSteps());
+}
+function snapshot(){
+ return {guide:true,group,q:search.value,selected,panel:currentPanel,mode,scroll:browsable.scrollTop||0};
+}
+function remember(){history.replaceState(snapshot(),'');}
+function changeFilters({moveFocus=false}={}){
+ mode='list';renderList();syncVisibility();remember();
+ if(moveFocus)search.focus({preventScroll:true});
+}
+function syncVisibility(){
+ $('#main').dataset.guideView=mode;
+ const hasCurrent=!!selected&&(mode==='card'||visibleRows.some(r=>r[0]===selected));
+ $('#detail').hidden=!hasCurrent;
+ $('#card-empty').hidden=hasCurrent;
+ $('#card-empty-title').textContent=visibleRows.length?'Выбери модуль':'Нет совпадений';
+ $('#card-empty-copy').textContent=visibleRows.length?'Карточка откроется после выбора. Поиск сам не переключает модуль.':'Очисти запрос или расширь поиск на все разделы.';
+}
+function restore(state){
+ group=Object.hasOwn(names,state.group)?state.group:'All';search.value=typeof state.q==='string'?state.q:'';
+ selected=byId.has(state.selected)?state.selected:'';mode=state.mode==='card'&&selected?'card':'list';
+ renderList();if(selected)show(selected);
+ tabPanel(state.panel==='settings'?'settings':'demo',false);
+ syncVisibility();browsable.scrollTop=state.scroll||0;
+ if(mode==='list'&&mobile.matches){let a=browsable.querySelector('[aria-current="true"]');(a||search).focus({preventScroll:true});}
+}
 const counts=Object.fromEntries(Object.keys(names).map(k=>[k,k==='All'?rows.length:rows.filter(r=>r[2]===k).length]));
 $('#inventory-count').textContent=counts.All-counts.Tools+' модулей · '+counts.Tools+' инструментов';
 for(const [key,title] of Object.entries(names)){
  const opt=node('option',title+' · '+counts[key]);opt.value=key;category.append(opt);
- const b=node('button',title,'chip');b.type='button';b.dataset.group=key;b.append(node('small',counts[key]+'',''));b.addEventListener('click',()=>{group=key;renderList(true)});$('#tabs').append(b);
+ const b=node('button',title,'chip');b.type='button';b.dataset.group=key;b.append(node('small',counts[key]+'',''));b.addEventListener('click',()=>{group=key;changeFilters()});$('#tabs').append(b);
 }
-category.addEventListener('change',()=>{group=category.value;renderList(true)});
-function tabPanel(name){
+category.addEventListener('change',()=>{group=category.value;changeFilters()});
+function tabPanel(name,save=true){
  currentPanel=name;
  const comparing=name==='demo';
  $('#comparison').hidden=!comparing;$('#parameters').hidden=comparing;
  $('#view-demo').setAttribute('aria-pressed',String(comparing));
- $('#view-settings').setAttribute('aria-pressed',String(!comparing));
+ $('#view-settings').setAttribute('aria-pressed',String(!comparing));if(save)remember();
 }
 $('#view-demo').addEventListener('click',()=>tabPanel('demo'));
 $('#view-settings').addEventListener('click',()=>tabPanel('settings'));
-$('#back-catalog').addEventListener('click',e=>{e.preventDefault();$('#catalog').focus({preventScroll:true});$('#catalog').scrollIntoView({block:'start'});});
+$('#back-catalog').addEventListener('click',e=>{
+ e.preventDefault();remember();mode='list';syncVisibility();
+ history.pushState(snapshot(),' ',location.pathname+location.search);
+ $('#catalog').scrollIntoView({behavior:'instant',block:'start'});
+ const current=browsable.querySelector('[aria-current="true"]');(current||search).focus({preventScroll:true});
+});
 function paramRows(){return sharedSettings[selected]||[];}
 function showParams(){
  const data=paramRows();const q=norm(paramQ.value);
@@ -104,7 +179,7 @@ function updateArrows(){
 function adjacent(diff){
  const i=visibleRows.findIndex(r=>r[0]===selected);
  if(!visibleRows[i+diff])return;
- const id=visibleRows[i+diff][0];history.pushState(null,'','#'+id);navigate(id,true);
+ const id=visibleRows[i+diff][0];openCard(id,{panel:currentPanel});
 }
 ctrlPrevious.addEventListener('click',()=>adjacent(-1));ctrlNext.addEventListener('click',()=>adjacent(1));
 function visualize(art,r,shot,after){
@@ -125,45 +200,63 @@ function split(v){for(const i of ranges)i.value=v;$('#stage').style.setProperty(
 for(const i of ranges)i.addEventListener('input',()=>split(i.value));
 document.querySelectorAll('.ctrl button').forEach(b=>b.addEventListener('click',()=>split(b.dataset.value)));
 function show(id){
- const r=byId.get(id);if(!r)return;selected=id;
+ const r=byId.get(id);if(!r)return;selected=id;routeDetail(id);
  $('#group').textContent=names[r[2]];$('#name').textContent=r[1];$('#original').textContent=r[2]==='Tools'?'Раздел настроек':r[0];$('#description').textContent=r[3];
  const [art,hint]=subjects[id]||['diagram','Схема состояний: действие описано в карточке, его результат не имитируется.'];
  visualize(art,r,$('#before'),false);visualize(art,r,$('#after'),true);split(50);
  const kind=window.WM_GUIDE_VISUAL_KIND?.(r)||(art==='diagram'?'diagram':'scene');
  $('#card-format').textContent=formatLabels[kind]||'Схема';
  const visualHint=window.WM_GUIDE_VISUAL_HINT?.(r);
- $('#caption').textContent=(kind==='scene'?'Иллюстрация, не кадр из игры. ':'')+(visualHint||(art==='diagram'?hint:hint+'.'));
+ const override=id==='GraphicsPresets'?'Таблица сравнивает параметры. Она не показывает, насколько вырастет частота кадров.':id==='WinMasikVoice'?'Схема по коду. Успешная работа микрофона ещё не проверена в игре.':'';
+ $('#compare-intro').replaceChildren(node('strong',override?'Как это работает':formatLabels[kind]||'Схема'),node('span',!override&&kind==='scene'?' · не кадр из игры':''));
+ $('#caption').textContent=override||(visualHint||(art==='diagram'?hint:hint+'.'));
  paramQ.value='';showParams();
  $('#view-settings').textContent=paramRows().length?'Настройки · '+paramRows().length:'Настройки';
  updateCurrent();updateArrows();
 }
 function updateCurrent(){for(const a of browsable.querySelectorAll('a')){if(a.dataset.id===selected)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}}
-function renderList(selectFirst=false){
- const terms=norm(search.value).split(/\s+/).filter(Boolean);
- const filtered=rows.filter(r=>(group==='All'||group===r[2])&&terms.every(w=>norm(r[0]+' '+r[1]+' '+r[3]).includes(w))).sort((a,b)=>a[1].localeCompare(b[1],'ru',{numeric:true}));
+function score(r,q){
+ const aliases=[norm(r[1]),norm(r[0])];
+ if(aliases.includes(q))return 0;
+ if(aliases.some(a=>a.startsWith(q)))return 1;
+ if(aliases.some(a=>a.includes(q)))return 2;
+ return 3;
+}
+function renderList(){
+ const q=norm(search.value),terms=q.split(/\s+/).filter(Boolean);
+ const filtered=rows.filter(r=>(group==='All'||group===r[2])&&terms.every(w=>norm(r[0]+' '+r[1]+' '+r[3]).includes(w))).sort((a,b)=>(q?score(a,q)-score(b,q):0)||a[1].localeCompare(b[1],'ru',{numeric:true}));
  visibleRows=filtered;category.value=group;
  for(const b of $('#tabs').children)b.setAttribute('aria-pressed',String(b.dataset.group===group));
  $('#count').textContent='Найдено: '+filtered.length;
  const fragment=document.createDocumentFragment();
  for(const r of filtered){const a=node('a');a.href='#'+r[0];a.dataset.id=r[0];a.append(node('strong',r[1]),node('small',r[2]==='Tools'?names.Tools:r[0]));fragment.append(a)}
- if(!filtered.length)fragment.append(node('p','Ничего не найдено. Попробуй другое слово или выбери «Все».'));
- browsable.replaceChildren(fragment);browsable.scrollTop=0;
- if(selectFirst&&filtered.length&&!filtered.some(r=>r[0]===selected)){show(filtered[0][0]);history.replaceState(null,'','#'+selected);}
- updateCurrent();updateArrows();
+ if(!filtered.length){const empty=node('div','','list-empty'),clear=node('button','Очистить запрос');clear.type='button';clear.addEventListener('click',()=>{search.value='';changeFilters({moveFocus:true})});empty.append(node('p','Ничего не найдено.'),clear);
+  if(group!=='All'){const all=node('button','Искать во всех разделах');all.type='button';all.addEventListener('click',()=>{group='All';changeFilters({moveFocus:true})});empty.append(all);} fragment.append(empty);}
+ browsable.replaceChildren(fragment);browsable.scrollTop=0;updateCurrent();updateArrows();
 }
-search.addEventListener('input',()=>renderList(true));
-function navigate(id,focus){
- if(!byId.has(id))return;show(id);
- if(focus){$('#detail').focus({preventScroll:true});if(window.matchMedia('(max-width:860px)').matches)$('#detail').scrollIntoView({block:'start'});}
+search.addEventListener('input',()=>changeFilters());
+search.addEventListener('keydown',e=>{if(e.key==='Enter'&&visibleRows.length){e.preventDefault();openCard(visibleRows[0][0]);}});
+function openCard(id,{panel='demo',reset=false}={}){
+ if(!byId.has(id))return;remember();const oldScroll=browsable.scrollTop;
+ if(reset){group='All';search.value='';renderList();}
+ show(id);mode='card';tabPanel(panel,false);syncVisibility();
+ if(!reset)browsable.scrollTop=oldScroll;
+ history.pushState(snapshot(),'','#'+id);
+ $('#detail').focus({preventScroll:true});
+ if(mobile.matches)$('#detail').scrollIntoView({behavior:'instant',block:'start'});
 }
 for(const parent of [browsable,$('.featured')])parent.addEventListener('click',e=>{
  const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
- const id=a.hash.slice(1);if(!byId.has(id))return;e.preventDefault();
- if(selected!==id || location.hash!==a.hash)history.pushState(null,'',a.hash);
- if(parent!==browsable){group='All';search.value='';renderList();tabPanel('demo');}
- navigate(id,true);
+ const id=a.hash.slice(1);if(!byId.has(id))return;e.preventDefault();openCard(id,{reset:parent!==browsable});
 });
-window.addEventListener('hashchange',()=>navigate(known(),false));
-renderList();show(byId.has(known())?known():'Fog');tabPanel('demo');
+browsable.addEventListener('scroll',()=>remember(),{passive:true});
+window.addEventListener('popstate',e=>{
+ if(e.state?.guide){restore(e.state);return;}
+ const id=known();if(byId.has(id)){show(id);mode='card';tabPanel('demo',false);}else mode='list';
+ syncVisibility();remember();
+});
+const initial=known();
+if(history.state?.guide){restore(history.state);}
+else {renderList();show(byId.has(initial)?initial:'Fog');mode=byId.has(initial)?'card':'list';tabPanel('demo',false);syncVisibility();remember();}
 </script>
 </body></html>
