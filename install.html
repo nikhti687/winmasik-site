@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="WinMasikDLC: интерфейс, игровой HUD, графика и локальные голосовые команды для Minecraft Java 1.21.11.">
+<title>Установка · WinMasikDLC</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+</head>
+<body><a class="skip" href="#main">К содержанию</a>
+<header class="wrap top top-with-login">
+<a class="brand" href="index.html" aria-label="WinMasikDLC, главная"><img class="crest" src="mark.svg" alt="" width="42" height="42"><img class="wordmark" src="wordmark.svg" alt="" width="155" height="20"></a>
+<nav class="site-nav" aria-label="Разделы сайта"><a href="interface.html">Интерфейс</a><a href="voice.html">Голос</a><a href="install.html" aria-current="page">Установка</a></nav>
+
+</header>
+<main id="main"><a class="wrap back-link" href="index.html">На главную</a><section class="wrap section install page-first install-page" id="install">
+<div class="section-head"><p class="eyebrow">УСТАНОВКА И ПРОВЕРКА</p><h1>Установка</h1><p>Так можно попробовать клиент, не трогая обычный профиль и его моды.</p></div>
+<section class="release-strip install-strip" aria-label="Состояние проекта">
+<div><span class="pulse" aria-hidden="true"></span><strong>Кандидат №15</strong><small>Проверка сборки и запуска на Windows</small></div>
+<div><strong>Windows x64</strong><small>Целевая платформа комплекта</small></div>
+<div><strong>Один JAR мода</strong><small>Fabric API, Kotlin, JCEF и русская модель</small></div>
+</section><div class="install-grid">
+<ol>
+<li><strong>Подготовь профиль</strong><span>Minecraft Java 1.21.11, совместимый Fabric Loader и отдельная папка игры.</span></li>
+<li><strong>Замени JAR после подтверждения сборки</strong><span>Положи JAR в <code>mods</code>. Если комплект уже содержит Fabric API и Kotlin, старые отдельные копии перенеси в резерв, а не удаляй. Для прежней №14 отдельные зависимости по-прежнему нужны.</span></li>
+<li><strong>Проверь в одиночном мире</strong><span>Запусти Minecraft через лаунчер. Проверь меню, HUD, анимацию и голос после включения модуля.</span></li>
+</ol>
+<aside aria-label="Что находится вне JAR мода"><p class="eyebrow">ОТДЕЛЬНО ОТ JAR</p><ul><li>Minecraft, Fabric Loader и Java</li><li>Iris, совместимый Sodium и шейдерпаки, если нужны шейдеры</li><li>Фирменный установщик пока в плане</li></ul><p>Архивы выдаются отдельно. Открытой загрузки на сайте нет.</p></aside>
+</div><div class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Если что-то не получается</h2>
+<details><summary>Как не задвоить Fabric API и Kotlin?</summary><p>Если в инструкции к твоему JAR сказано, что эти зависимости встроены, перемести их отдельные JAR-файлы из папки тестового профиля в резерв. Не удаляй моды из основного профиля.</p></details>
+<details><summary>Что делать, если клиент не запустился?</summary><p>Проверь версию Minecraft и выбранный профиль. Если ошибка повторится, сохрани свежий <code>logs/latest.log</code> или файл из <code>crash-reports</code>.</p></details>
+<details><summary>Где взять файл клиента?</summary><p>Архив тестовой сборки передаётся отдельно после проверки. Этот сайт не публикует JAR.</p></details></div></section>
+</main>
+<footer class="wrap footer"><a class="brand" href="index.html" aria-label="WinMasikDLC, главная"><img class="crest" src="mark.svg" width="32" height="32" alt=""><img class="wordmark" src="wordmark.svg" width="132" height="17" alt=""></a><span>Тестовый сайт проекта · Minecraft Java Edition</span></footer>
+</body></html>

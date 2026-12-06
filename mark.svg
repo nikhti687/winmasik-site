@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<title>WinMasikDLC</title>
+<defs><linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#ffe2a2"/><stop offset="1" stop-color="#eaaa50"/></linearGradient></defs>
+<path fill="#141925" stroke="#38414f" stroke-width="2" d="M64 4 113 31v59L64 122 15 90V31z"/>
+<path fill="url(#gold)" d="m29 37 17 10 18-6 18 6 17-10 3 35-12 17-26 13-26-13-12-17z"/>
+<path fill="#a4613d" d="m32 44 12 9-11 5zm64 0-12 9 11 5zM64 46l-4 9-10-5 8 10 6-4 6 4 8-10-10 5z"/>
+<path fill="#ffe5ae" d="M38 78 55 74l9 5 9-5 17 4-5 9-21 11-21-11z"/>
+<path fill="#243627" d="m37 62 18 4-5 7-11-3zm54 0-18 4 5 7 11-3z"/>
+<path fill="#88e3b1" d="m40 64 11 3-3 3-7-2zm48 0-11 3 3 3 7-2z"/>
+<path fill="#241b25" d="M59 79h10l-5 5z"/>
+<path fill="none" stroke="#74462f" stroke-width="1.5" stroke-linecap="round" d="M64 84v3m-6 1 6-1 6 1m-15-6-10-1m10 4-9 1m27-4 10-1m-10 4 9 1"/>
+<path fill="#83dab5" d="m64 15 2.3 5.7L72 23l-5.7 2.3L64 31l-2.3-5.7L56 23l5.7-2.3z"/>
+</svg>

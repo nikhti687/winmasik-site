@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="72" viewBox="0 0 560 72" role="img" aria-labelledby="wm-name">
+<title id="wm-name">WinMasikDLC</title>
+<g transform="translate(6 6) skewX(-5)" fill="#F6F1E9">
+<path d="M4 3h12l8 40L38 8h11l14 35 8-40h12L71 58H58L43 24 29 58H16z"/>
+<path d="M91 20h11v38H91zm0-11 5.5-6 5.5 6-5.5 6z"/>
+<path d="M112 20h10v5l5-5h15l8 8v30h-11V33l-4-4h-8l-4 4v25h-11z"/>
+<path d="M166 3h13l18 30 18-30h13v55h-11V22l-15 25h-10l-15-25v36h-11z"/>
+<path fill-rule="evenodd" d="M239 20h25l8 8v30h-10v-4l-5 4h-13l-8-8V37l8-7h17v-2h-22zm9 19-2 2v6l2 2h10l3-3v-7z"/>
+<path d="M287 20h25v9h-22l-2 2v3l3 2h15l7 6v9l-7 7h-28v-9h24l2-2v-3l-3-1h-15l-8-7v-9z"/>
+<path d="M323 20h11v38h-11zm0-11 5.5-6 5.5 6-5.5 6z"/>
+<path d="M346 3h11v31l14-14h14l-17 17 18 21h-14l-12-15-3 3v12h-11z"/>
+</g>
+<g transform="translate(6 6) skewX(-5)" fill="#F6BA62">
+<path fill-rule="evenodd" d="M400 3h33l13 13v29l-13 13h-33zm11 11v33h17l7-7V21l-7-7z"/>
+<path d="M455 3h11v44h27v11h-38z"/>
+<path d="M510 3h36v11h-30l-7 7v19l7 7h30v11h-36l-12-12V15z"/>
+</g></svg>
