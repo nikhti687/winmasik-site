@@ -30,7 +30,57 @@ body{background:radial-gradient(ellipse at 86% 16%,#30304780,transparent 32rem),
 .voice-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:.65rem 0}.voice-steps li{background:#1b2837;border:1px solid #52627a;border-top:2px solid var(--jade);padding:.65rem;border-radius:.45rem;min-width:0}.voice-steps b,.voice-steps small{display:block}.voice-steps small{color:var(--muted);margin-top:.25rem}
 @media(max-width:860px){#main[data-guide-view="list"] .detail,#main[data-guide-view="list"] .empty-card{display:none!important}#main[data-guide-view="card"] .catalog,#main[data-guide-view="card"] .guide-intro,#main[data-guide-view="card"] .featured,#main[data-guide-view="card"] .help-cards{display:none!important}#main[data-guide-view="card"] .atlas{margin-top:.85rem}.catalog .module-list{max-height:min(56vh,25rem)}}
 @media(max-width:510px){.voice-steps{grid-template-columns:1fr}}
-.shot[data-art=capture] img{display:block;width:100%;height:100%;object-fit:cover}.param-item,.param-group{overflow-wrap:anywhere}</style><link rel="stylesheet" href="guide-visuals.css"><link rel="stylesheet" href="atlas.css"></head>
+.shot[data-art=capture] img{display:block;width:100%;height:100%;object-fit:cover}.param-item,.param-group{overflow-wrap:anywhere}</style><link rel="stylesheet" href="guide-visuals.css"><link rel="stylesheet" href="atlas.css"><style>
+/* Mobile flow from the Figma guide; desktop layout and catalog data are unchanged. */
+#more-categories,.guide-compact-label,.compare-touch-hint{display:none}
+@media(max-width:680px){
+  :root{--base:#10131d;--panel:#171d29;--raised:#222b3b;--line:#3a4659;--ink:#f6f1e9;--muted:#bbc5d4;--gold:#f6ba62;--jade:#83dab5}
+  body{background:var(--base)}
+  .wrap{width:calc(100% - 36px)}
+  .top-with-login .brand .crest{width:34px;height:34px}
+  .top-with-login .brand .wordmark{width:121px}
+  #main .guide-intro,#main[data-guide-view="card"] .guide-intro{display:block!important;padding:20px 0 16px}
+  .guide-intro .eyebrow{font-size:12px;letter-spacing:.12em;margin:0 0 12px}
+  .guide-intro h1{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:780;font-size:clamp(34px,10.25vw,48px);line-height:1.16;letter-spacing:-.042em;margin:0}
+  .guide-intro h1 em{display:block;color:inherit}
+  .guide-intro .lead{font-size:.92rem;margin:.75rem 0 0}
+  .guide-intro .stamp{margin-top:.64rem;display:inline-flex;gap:.45rem;align-items:center}
+  #main[data-guide-view="card"] .guide-intro{padding:16px 0 8px}
+  #main[data-guide-view="card"] .guide-intro > div{display:none}
+  #main[data-guide-view="card"] .guide-compact-label{display:block;color:var(--jade);font-size:12px;font-weight:750;letter-spacing:.11em;margin:0}
+  .compare-touch-hint{display:block;color:var(--muted);font-size:.875rem;margin:.5rem 0 0}
+  #stage[hidden] + .compare-touch-hint{display:none}
+  #main[data-guide-view="card"] .catalog{display:block!important}
+  #main[data-guide-view="card"] .catalog :is(.results-head,.module-list){display:none}
+  #main[data-guide-view="card"] .atlas{margin-top:0}
+  .atlas{gap:20px}
+  .catalog,.detail{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0}
+  .catalog-intro{display:none}
+  .catalog label[for="q"]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #q{min-height:48px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:16px;padding:0 12px}
+  #catalog #tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:.65rem 0 .35rem}
+  #catalog .chip{flex-wrap:wrap;gap:3px;padding:7px 8px;min-height:44px;background:var(--raised);border:1px solid transparent;border-radius:9px;font-size:13px;font-weight:700}
+  #catalog .chip[aria-pressed="true"]{background:var(--gold);color:var(--base);border-color:var(--gold)}
+  #catalog .chip[aria-pressed="true"] small{color:inherit}
+  #catalog .chip:is([data-group="All"],[data-group="Render"],[data-group="Tools"]) small{display:none}
+  #catalog:not([data-expanded]) .chip:not([data-group="All"]):not([data-group="Render"]):not([data-group="Tools"]){display:none}
+  #more-categories{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .6rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;font:inherit;font-size:.875rem}
+  #main[data-guide-view="card"] .detail-head{padding:0 0 12px}
+  .detail-tag{color:var(--gold);font-size:12px;letter-spacing:.1em}
+  .detail-head h2{font-size:34px;line-height:1.13}
+  .detail .compare,.detail .parameters,.detail .guide-article-controls{padding-inline:0;margin-inline:0}
+  .detail .stage{aspect-ratio:354 / 194;border-radius:12px}
+  .detail .stage .divider{background:var(--ink)}
+  .detail .stage .divider span{background:var(--gold);color:var(--base);border-color:var(--base)}
+  .detail .card-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0 18px;gap:8px}
+  .detail .card-nav a{grid-column:1 / -1;order:0;justify-self:start;margin:0;padding-inline:12px}
+  .detail .card-nav :is(button,a){min-height:48px;border-radius:11px;justify-content:center;text-align:center;padding:8px;font-weight:700}
+  .detail #view-settings{background:var(--gold);border-color:var(--gold);color:var(--base)}
+  .detail :is(#compare-controls,.guide-article-controls) button{min-height:44px}
+  .detail .card-go{margin-left:0}
+}
+@media(max-width:365px){#catalog .chip{font-size:12px;padding-inline:5px}}
+</style></head>
 <body><a class="skip" href="#main">К содержанию</a>
 <header class="wrap top top-with-login">
 <a class="brand" href="index.html" aria-label="WinMasikDLC, главная"><img class="crest" src="mark.svg" alt="" width="42" height="42"><img class="wordmark" src="wordmark.svg" alt="" width="155" height="20"></a>
@@ -43,13 +93,13 @@ body{background:radial-gradient(ellipse at 86% 16%,#30304780,transparent 32rem),
 <a class="owner-entry" href="https://download.winmasik.ru/" rel="noreferrer" aria-label="Вход владельца">Вход владельца</a>
 </header>
 <main id="main" class="wrap">
-<header class="guide-intro"><div><p class="eyebrow"><span aria-hidden="true"></span>Справочник клиента</p><h1>Модули и <em>настройки</em></h1><p class="lead">Ищи по русскому или английскому названию. Открой карточку, чтобы посмотреть эффект, узнать назначение модуля и найти его параметры.</p></div><div class="stamp"><b>Сборка №15</b><small id="inventory-count">Minecraft Java 1.21.11</small></div></header>
+<header class="guide-intro"><div><p class="eyebrow"><span aria-hidden="true"></span>Справочник клиента</p><h1>Модули и <em>настройки</em></h1><p class="lead">Ищи по русскому или английскому названию. Открой карточку, чтобы посмотреть эффект, узнать назначение модуля и найти его параметры.</p></div><div class="stamp"><b>Сборка №15</b><small id="inventory-count">Minecraft Java 1.21.11</small></div><p class="guide-compact-label">Справочник / Карточка модуля</p></header>
 <nav class="featured" aria-label="Быстрые примеры"><span>Попробуй:</span><a href="#Fog">Туман</a><a href="#Zoom">Приближение</a><a href="#HudEditor">HUD</a><a href="#Crosshair">Прицел</a><a href="#Shaders">Шейдеры</a></nav>
-<div class="atlas"><aside class="panel catalog" id="catalog" tabindex="-1" aria-label="Каталог модулей"><div class="catalog-intro"><h2>Разделы и модули</h2><p>Выбери раздел или начни вводить название.</p></div><label for="q">Поиск по модулям</label><input id="q" type="search" placeholder="Например: туман, HUD, Zoom" autocomplete="off" spellcheck="false"><label for="category">Раздел</label><select id="category"></select><div id="tabs" class="tabs" role="group" aria-label="Фильтр по разделам"></div><div class="results-head"><span id="count" role="status"></span><span>RU / EN</span></div><div class="module-list" id="list" aria-label="Список модулей"></div></aside>
+<div class="atlas"><aside class="panel catalog" id="catalog" tabindex="-1" aria-label="Каталог модулей"><div class="catalog-intro"><h2>Разделы и модули</h2><p>Выбери раздел или начни вводить название.</p></div><label for="q">Поиск по модулям</label><input id="q" type="search" placeholder="Поиск: туман, прицел, Zoom…" autocomplete="off" spellcheck="false"><label for="category">Раздел</label><select id="category"></select><div id="tabs" class="tabs" role="group" aria-label="Фильтр по разделам"></div><button id="more-categories" type="button" aria-controls="tabs" aria-expanded="false">Все разделы</button><div class="results-head"><span id="count" role="status"></span><span>RU / EN</span></div><div class="module-list" id="list" aria-label="Список модулей"></div></aside>
 <article class="panel detail" id="detail" tabindex="-1" aria-labelledby="name">
 <div class="card-nav" role="group" aria-label="Содержимое карточки"><button type="button" id="view-demo" aria-controls="comparison" aria-pressed="true">До и после</button><button type="button" id="view-settings" aria-controls="parameters" aria-pressed="false">Настройки</button><a href="#catalog" id="back-catalog">↑ К списку и фильтрам</a></div><div class="detail-head"><div class="detail-tag"><span id="group"></span><span id="card-format" class="mode-help"></span></div><h2 id="name"></h2><span class="detail-original" id="original"></span><p id="description"></p><div id="game-path" class="game-path" hidden></div></div>
 <figure class="compare" id="comparison"><p class="compare-intro" id="compare-intro"></p><div id="specific-preview" hidden></div><div class="stage" id="stage"><div class="shot" id="before" aria-hidden="true"><div class="terrain-view"></div><div class="fx"></div><div class="overlay"></div></div><div class="shot after" id="after" aria-hidden="true"><div class="terrain-view"></div><div class="fx"></div><div class="overlay"></div></div><span class="level pre" aria-hidden="true">ДО</span><span class="level post" aria-hidden="true">ПОСЛЕ</span><div class="divider" id="surface" aria-hidden="true"><span>‹ ›</span></div></div>
-<div class="ctrl" id="compare-controls"><button type="button" data-value="100">До</button><input id="range" type="range" min="0" max="100" value="50" aria-label="Сравнить до и после"><button type="button" data-value="0">После</button><button type="button" data-value="50" aria-label="Поровну">Поровну</button></div><figcaption class="guide-caption note" id="caption"></figcaption></figure>
+<p class="compare-touch-hint">Потяни разделитель на изображении</p><div class="ctrl" id="compare-controls"><button type="button" data-value="100">До</button><input id="range" type="range" min="0" max="100" value="50" aria-label="Сравнить до и после"><button type="button" data-value="0">После</button><button type="button" data-value="50" aria-label="Поровну">Поровну</button></div><figcaption class="guide-caption note" id="caption"></figcaption></figure>
 <section class="parameters" id="parameters" aria-labelledby="param-title" hidden>
 <h3 id="param-title">Настройки в сборке №15</h3><p class="parameter-intro">Справочник не меняет игру. Значения указаны только там, где их удалось сверить.</p>
 <div id="settings-extra" hidden></div><div id="param-find"><label for="param-q">Найти настройку в карточке</label><input id="param-q" type="search" spellcheck="false" placeholder="Название или описание"></div>
@@ -78,6 +128,28 @@ const node=(tag,t,c)=>{const a=document.createElement(tag);if(t)a.textContent=t;
 const browsable=$('#list'), search=$('#q'), ranges=[$('#range')];
 const known=()=>{try{return decodeURIComponent(location.hash.slice(1));}catch{return ''}};
 const mobile=window.matchMedia('(max-width:860px)');
+const compact=window.matchMedia('(max-width:680px)');
+const catalog=$('#catalog'), moreCategories=$('#more-categories');
+const cardNav=$('.card-nav'), details=$('#detail'), panelSettings=$('#parameters'), guidePath=$('#game-path'), detailHead=$('.detail-head'), categoryTabs=$('#tabs');
+function arrangeCard(){
+ if(compact.matches){details.insertBefore(cardNav,panelSettings);details.insertBefore(guidePath,panelSettings);}
+ else{details.insertBefore(cardNav,details.firstElementChild);detailHead.append(guidePath);}
+ const order=Object.keys(names);
+ if(compact.matches)order.splice(0,order.length,'All','Render','Tools',...order.filter(k=>!['All','Render','Tools'].includes(k)));
+ for(const key of order){
+   const b=categoryTabs.querySelector('[data-group="'+key+'"]');
+   if(b){b.firstElementChild.textContent=compact.matches&&key==='Tools'?'Инструменты':names[key];categoryTabs.append(b);}
+ }
+}
+compact.addEventListener('change',arrangeCard);
+function toggleCategories(force){
+ const expanded=typeof force==='boolean'?force:!catalog.hasAttribute('data-expanded');
+ catalog.toggleAttribute('data-expanded',expanded);
+ moreCategories.setAttribute('aria-expanded',String(expanded));
+ moreCategories.textContent=expanded?'Свернуть разделы':'Все разделы';
+}
+moreCategories.addEventListener('click',()=>toggleCategories());
+
 const routeData={
  Fog:['Атмосфера мира → Туман → Дальность отрисовки','Первое число задаёт начало дистанционного тумана, второе — его дальнюю границу. По умолчанию 12 и 56, допустимый диапазон 0–1024.','CustomAmbience'],
  CustomAmbience:['Визуал → Атмосфера мира','Включи нужную группу: например, «Туман» или «Время». Остальные группы можно оставить без изменений.','Fog'],
@@ -160,6 +232,7 @@ for(const [key,title] of Object.entries(names)){
  const opt=node('option',title+' · '+counts[key]);opt.value=key;category.append(opt);
  const b=node('button','','chip');b.type='button';b.dataset.group=key;b.append(node('span',title),node('small',counts[key]+'',''));b.addEventListener('click',()=>{group=key;changeFilters()});$('#tabs').append(b);
 }
+arrangeCard();
 category.addEventListener('change',()=>{group=category.value;changeFilters()});
 function tabPanel(name,save=true){
  currentPanel=name;
@@ -304,7 +377,7 @@ function score(r,q){
 function renderList(){
  const q=norm(search.value),terms=q.split(/\s+/).filter(Boolean);
  const filtered=rows.filter(r=>(group==='All'||group===r[2])&&terms.every(w=>norm([r[0],r[1],r[3],WM_BUILD.entries[r[0]].id,WM_BUILD.entries[r[0]].menu,...WM_BUILD.entries[r[0]].aliases].join(' ')).includes(w))).sort((a,b)=>(q?score(a,q)-score(b,q):0)||a[1].localeCompare(b[1],'ru',{numeric:true}));
- visibleRows=filtered;category.value=group;
+ visibleRows=filtered;category.value=group;if(!['All','Render','Tools'].includes(group))toggleCategories(true);
  for(const b of $('#tabs').children)b.setAttribute('aria-pressed',String(b.dataset.group===group));
  $('#count').textContent='Найдено: '+filtered.length;
  const fragment=document.createDocumentFragment();
