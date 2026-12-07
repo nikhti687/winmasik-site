@@ -1,0 +1,50 @@
+:root {
+  --base:#10131d; --panel:#171d29; --raised:#222b3b; --line:#3a4659;
+  --ink:#f6f1e9; --muted:#bbc5d4; --gold:#f6ba62; --jade:#83dab5;
+  color-scheme:dark;
+}
+body{background:radial-gradient(ellipse at 86% 0%,#27354c 0,transparent 35rem),var(--base);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+:where(main h1,main h2,main h3){text-wrap:balance}
+main .section-head h1,main .guide-intro h1,main .cover h1,.owner-content h1{font-family:inherit;font-weight:780;line-height:1.04;letter-spacing:-.05em}
+main .eyebrow,.owner-content .eyebrow{color:var(--jade)}
+.top-with-login{border-bottom-color:var(--line)}
+.top-with-login .site-nav a[aria-current="page"]{color:var(--gold);border-bottom-color:var(--gold)}
+.review-strip{margin:0 auto 6px;padding:8px 0;color:var(--muted);font-size:.77rem;letter-spacing:.03em}
+.review-strip b{color:var(--jade);font-weight:750}
+.button.primary,.owner-action{background:var(--gold);color:var(--base);border-color:var(--gold)}
+.button.secondary,.top-with-login .owner-entry{background:var(--raised);border-color:var(--line);color:var(--ink)}
+:where(a,button,input,summary):focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+.card,.bundle,.demo,.voice-demo,.owner-card,.install-columns .steps,.guide-article-controls button{border-color:var(--line)}
+.owner-content{padding:clamp(34px,7vw,100px) 0}
+.owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,68px);align-items:start}
+.owner-content h1{font-size:clamp(2.7rem,6vw,5.6rem);margin:.35em 0}
+.owner-copy{font-size:1.08rem;color:var(--muted);max-width:43ch}
+.owner-card,.review-note{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,30px)}
+.owner-card h2{margin:0 0 .45rem;font-family:inherit;font-size:1.65rem;overflow-wrap:anywhere}
+.owner-card p,.review-note p{color:var(--muted);margin:0 0 .85rem}
+.owner-card label{display:block;font-weight:700;margin:1.15rem 0 .45rem}
+.owner-card input{width:100%;min-height:48px;color:var(--muted);background:#10131d;border:1px solid var(--line);border-radius:10px;padding:.65rem}
+.owner-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.15rem}
+.owner-actions a,.owner-actions button{min-height:46px;padding:.65rem .85rem;border:1px solid var(--line);border-radius:10px;display:inline-flex;align-items:center;font:inherit;font-weight:700;cursor:pointer}
+.owner-actions button:disabled{color:var(--muted);opacity:.7;cursor:not-allowed;background:var(--raised)}
+.review-note{margin-top:1rem}
+.review-note h2{font-size:1.2rem;margin:.05rem 0 .45rem}
+.panorama .render-layer{position:absolute;inset:0;background-image:url(fog-illustration.png);background-size:100% 200%;background-repeat:no-repeat;pointer-events:none}
+.panorama .render-before{background-position:center top}
+.panorama .render-after{background-position:center bottom;clip-path:inset(0 0 0 var(--cut,50%))}
+.panorama{aspect-ratio:16/9}
+@media(max-width:680px){
+  .review-strip{font-size:.72rem}
+  .owner-grid{grid-template-columns:1fr}
+  .owner-card{margin-top:.4rem}
+  .owner-content{padding:28px 0 40px}
+  .owner-content h1{max-width:13ch}
+}
+main .cover h1{font-size:clamp(2rem,4.25vw,4.1rem);text-wrap:initial;overflow-wrap:normal;letter-spacing:-.055em}
+main .cover h1 em{font-style:normal;font-weight:inherit;white-space:nowrap}
+.cover-demo .guide-caption,.cover .guide-caption{margin:.65rem .85rem;color:var(--muted);font-size:.875rem}
+@media(max-width:680px){
+  main .cover h1{font-size:clamp(1.95rem,10vw,3rem)}
+}
+main .cover h1{max-width:none}
+.cover figure,.cover .frame-bar{background:var(--panel);border-color:var(--line)}
