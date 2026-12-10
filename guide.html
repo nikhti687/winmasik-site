@@ -1,414 +1,60 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Справочник WinMasikDLC: категории, поиск по модулям и интерактивное сравнение до и после.">
-<title>Справочник и визуальная лаборатория · WinMasikDLC</title>
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
-<style>
-body{background:radial-gradient(ellipse at 86% 16%,#30304780,transparent 32rem),#10131c}.guide-intro{padding:clamp(2rem,4.6vw,4.4rem) 0 1.65rem;display:grid;grid-template-columns:1fr minmax(155px,.31fr);gap:1.5rem;align-items:end}.guide-intro h1{margin:0;font-size:clamp(2.5rem,6.1vw,5.25rem);letter-spacing:-.07em;line-height:1}.guide-intro h1 em{color:var(--gold);font-style:normal}.guide-intro p.lead{max-width:62ch;color:var(--muted);margin:1rem 0 0}.stamp{border:1px solid var(--line);border-radius:1rem .25rem 1rem .25rem;justify-self:end;padding:.9rem 1rem;background:#1a2131;line-height:1.4}.stamp b{display:block;color:var(--jade)}.stamp small{color:var(--muted)}
-.tabs,.featured{display:flex;flex-wrap:wrap;gap:.45rem}.featured{margin:0 0 1.25rem;align-items:center;color:var(--muted);font-size:.875rem}.featured a,.chip{background:#1b2232;color:var(--ink);border:1px solid #495873;border-radius:.45rem;padding:.38rem .7rem;display:inline-flex;align-items:center;min-height:44px;font:inherit;cursor:pointer}.featured a:hover,.chip:hover,.chip[aria-pressed=true]{border-color:var(--jade);color:var(--jade)}.chip[aria-pressed=true]{background:#263a3d}.chip small{margin-left:.35em;color:var(--muted)}.atlas{display:grid;grid-template-columns:minmax(0, .74fr) minmax(0,1.58fr);gap:1rem;align-items:start}.panel{background:#171d29;border:1px solid #424e64;border-radius:.95rem;min-width:0}.catalog{padding:1rem}.catalog label,.compare label{display:block;font-weight:720}.catalog input{display:block;width:100%;margin:.5rem 0 .75rem;padding:.7rem .8rem;min-height:44px;background:#101521;color:#faf0dc;border:1px solid #616e88;border-radius:.5rem;font:inherit}.catalog input:focus-visible,.compare input:focus-visible{outline:2px solid var(--jade);outline-offset:3px}.results-head{display:flex;justify-content:space-between;align-items:center;margin:.9rem 0 .3rem;color:var(--muted);font-size:.8rem}.module-list{display:grid;align-content:start;max-height:34rem;overflow:auto;overscroll-behavior:contain}.module-list a{min-height:48px;display:grid;align-content:center;line-height:1.2;padding:.5rem .7rem;border-left:2px solid transparent;border-bottom:1px solid #303c50;overflow-wrap:anywhere}.module-list a:hover{background:#222a3c}.module-list a[aria-current=true]{border-left-color:var(--gold);background:#31303d}.module-list small,.guide-caption{color:var(--muted)}.module-list small{margin-top:.18rem}
-.detail{overflow:hidden;scroll-margin-top:.7rem}.detail-head{padding:clamp(1rem,3vw,1.8rem) clamp(1rem,3vw,1.8rem) .9rem}.detail-head h2{font-size:clamp(1.75rem,4vw,2.85rem);letter-spacing:-.05em;line-height:1.08;margin:.22rem 0 .35rem;overflow-wrap:anywhere}.detail-tag{color:var(--jade);font-size:.78rem;letter-spacing:.11em;text-transform:uppercase}.detail-head p{margin:.65rem 0;color:#d9e0ed;max-width:69ch}.detail-original{color:var(--gold);font-size:.86rem}.compare{margin:0 clamp(.65rem,2vw,1.4rem) 1.35rem}.stage{--cut:50%;position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/9;border:1px solid #535f78;border-radius:.6rem 1.3rem .6rem .6rem;background:#192235;min-width:0}.shot,.terrain-view,.fx{position:absolute;inset:0}.shot{overflow:hidden;background:#192235}.terrain-view{background: center center /cover no-repeat url(ridge.svg)}.shot.after{clip-path:inset(0 0 0 var(--cut))}.divider{position:absolute;z-index:3;top:0;bottom:0;left:var(--cut);width:2px;background:#fff9dd;pointer-events:none;transform:translateX(-1px);box-shadow:0 0 10px #0f141f}.divider span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:#f6cb84;color:#151925;border:2px solid #fff3d4;border-radius:100px;padding:.2rem .43rem;font-weight:900}.level{position:absolute;z-index:4;top:.55rem;border-radius:.35rem;background:#111726e8;border:1px solid #7e8397;color:white;padding:.16rem .45rem;font-weight:700;font-size:.73rem;pointer-events:none}.level.pre{left:.55rem}.level.post{right:.55rem}.onstage{position:absolute;z-index:6;inset:0;width:100%;height:100%;margin:0;appearance:none;background:transparent;opacity:0;cursor:ew-resize}.stage:focus-within{outline:2px solid var(--jade);outline-offset:3px}.compare input[type=range]{accent-color:var(--gold)}.ctrl{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.6rem 0}.ctrl button{min-width:44px;min-height:44px;border:1px solid #495873;border-radius:.4rem;background:#222b3c;color:var(--ink);cursor:pointer;font:inherit;padding:0 .55rem}.ctrl button:hover{border-color:var(--gold)}.ctrl input{flex:1;min-width:95px;min-height:44px}.guide-caption{font-size:.85rem;margin:.5rem 0}.help-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.2rem 0 2.2rem}.help-cards details{padding:.75rem .9rem}.help-cards summary{cursor:pointer;font-weight:700;min-height:44px;padding:.4rem 0}.help-cards p{margin:.45rem 0;color:var(--muted)}.state{position:absolute;left:5%;right:5%;bottom:7%;display:flex;gap:.4rem;flex-wrap:wrap}.state span,.widget,.hud-preview span{background:#151c2dea;border:1px solid #627189;border-radius:.4rem;padding:.32rem .55rem;color:#f9f0e2;font-weight:680;font-size:clamp(.65rem,1.35vw,.95rem);max-width:100%;overflow-wrap:anywhere}.state .active,.hud-preview span{border-color:#aef7d4;color:#dafded}.hud-preview{position:absolute;top:23%;left:7%;display:grid;gap:.35rem}.widget{position:absolute;top:29%;left:58%;color:#ffe0a6}.shot[data-art=zoom].after .terrain-view{transform:scale(1.48)}.shot[data-art=fog].after .fx{background:linear-gradient(180deg,#6886a918 10%,#a3bbd5a9 48%,#aed0de69 65%,transparent 89%)}.shot[data-art=ambience].after .terrain-view{filter:sepia(.32) saturate(1.72) hue-rotate(-12deg)}.shot[data-art=ambience].after .fx{background:linear-gradient(#ba575d37,#ed946046 57%,transparent 87%)}.shot[data-art=shaders].after .terrain-view{filter:contrast(1.25) saturate(1.42) brightness(1.13)}.shot[data-art=shaders].after .fx{background:radial-gradient(ellipse at 70% 41%,#ffe39a9c 0,transparent 51%)}.shot[data-art=bright] .terrain-view{filter:brightness(.5)}.shot[data-art=bright].after .terrain-view{filter:brightness(1.35)}.shot[data-art=crosshair].after .fx::before{content:"";position:absolute;top:50%;left:50%;width:32px;height:32px;border:2px solid #fff196;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #211b22, inset 0 0 0 1px #211b22}.shot[data-art=aspect].after .terrain-view{transform:scaleX(1.26)}.shot[data-art=graphics].after .fx{background:repeating-linear-gradient(90deg,transparent 0 20px,#9fc8cf2c 21px 22px);mask-image:linear-gradient(#000 0 15%,transparent 65%)}.shot[data-art=particles].after .fx{background:radial-gradient(circle at 54% 37%,#ffd486 2px,transparent 4px),radial-gradient(circle at 62% 52%,#fff0bb 3px,transparent 6px),radial-gradient(circle at 66% 64%,#ea9c54 4px,transparent 8px),radial-gradient(circle at 75% 40%,#8df1cb 2px,transparent 4px),radial-gradient(circle at 81% 53%,#ffd486 4px,transparent 8px)}.diagram .terrain-view{filter:brightness(.56) saturate(.62)}.diagram .fx{background:linear-gradient(135deg,#102439db,#17253cb9);}.diagram.after .fx{background:linear-gradient(135deg,#162838ce,#284046b9)}.diagram-center{position:absolute;left:10%;right:10%;top:33%;text-align:center;line-height:1.28}.diagram-center b{color:#f6c97d;display:block;font-size:clamp(.85rem,2vw,1.45rem);overflow-wrap:anywhere}.diagram-center small{color:#e2eefb;font-weight:650}.note{border-left:2px solid var(--jade);padding-left:.65rem}
-@media(min-width:861px){.detail{position:sticky;top:.7rem}}@media(max-width:860px){.atlas{grid-template-columns:1fr}.module-list{max-height:13rem;grid-template-columns:repeat(2,minmax(0,1fr))}.help-cards{grid-template-columns:1fr}.catalog{padding:.75rem}}@media(max-width:500px){.guide-intro{grid-template-columns:1fr;gap:.7rem}.stamp{justify-self:start;padding:.5rem .65rem}.stamp b{display:inline;margin-right:.45rem}.stage{aspect-ratio:4/3}.state{bottom:4%;gap:.2rem}.ctrl button{font-size:.85rem}.module-list{max-height:11rem}.featured{margin-bottom:.75rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.catalog-intro{margin:0 0 .8rem}.catalog-intro h2{margin:0;font-size:1.18rem;line-height:1.3}.catalog-intro p{margin:.24rem 0 0;color:var(--muted);font-size:.875rem}
-.catalog label[for="category"]{margin-top:.55rem}.catalog select,.parameters input{width:100%;min-height:44px;background:#111726;color:var(--ink);border:1px solid #63708a;border-radius:.5rem;padding:.45rem .65rem;font:inherit}.catalog select:focus-visible,.parameters input:focus-visible,.card-nav button:focus-visible{outline:2px solid var(--jade);outline-offset:3px}.catalog .tabs{margin-top:.6rem;gap:.32rem}.catalog .chip{min-height:40px;padding:.26rem .55rem;font-size:.81rem}.catalog .module-list{max-height:min(50vh,33rem)}.detail-tag{display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap}
-.card-nav{display:flex;flex-wrap:wrap;gap:.45rem;padding:.9rem clamp(1rem,3vw,1.8rem) 0}.card-nav button,.card-nav a{background:#242d3e;color:var(--ink);border:1px solid #4d5c76;border-radius:.45rem;min-height:44px;padding:.4rem .65rem;font:inherit;font-size:.88rem;display:inline-flex;align-items:center;cursor:pointer}.card-nav button[aria-pressed=true]{border-color:#9bd9c1;color:#c0f7df;background:#233a3b}.card-nav a{margin-left:auto}.card-nav button:disabled{opacity:.42;cursor:default}
-.guide-article-controls{padding:0 clamp(1rem,3vw,1.8rem) 1rem;display:flex;justify-content:space-between;gap:.5rem}.guide-article-controls button{border:1px solid #4d5c76;background:#242d3e;color:var(--ink);border-radius:.45rem;min-height:44px;padding:.4rem .65rem;font:inherit;font-size:.86rem;cursor:pointer}.guide-article-controls button:disabled{opacity:.4;cursor:default}
-.parameters{padding:.35rem clamp(1rem,3vw,1.8rem) 1rem}.parameters h3{margin:.3rem 0;font-size:1.25rem}.parameter-intro,.param-count{color:var(--muted);font-size:.875rem;margin:.4rem 0 .8rem}.parameters label{display:block;color:var(--ink);font-weight:680}.parameters input{margin:.4rem 0}.param-group{margin:.8rem 0 .45rem;font-size:.87rem;font-weight:720;color:var(--jade)}.param-list{margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.param-item{border:1px solid #3c4a60;border-radius:.45rem;background:#1a2131;padding:.55rem .65rem;overflow-wrap:anywhere;min-width:0}.param-item dt{font-weight:700;line-height:1.32}.param-item dd{margin:.25rem 0 0;color:var(--muted);font-size:.87rem}.param-item small{display:block;color:#ffdcaa;margin-top:.3rem;line-height:1.35}.parameters .note{padding:.55rem .7rem;background:#1c2a38;margin:.9rem 0;font-size:.87rem;color:#dce8f6}.mode-help{font-size:.78rem;color:var(--muted);letter-spacing:normal;text-transform:none}.catalog,.detail{scroll-margin-top:.55rem}
-@media(min-width:861px){.catalog{position:sticky;top:.7rem}.detail{position:static}}
-#catalog label[for="category"],#catalog #category{display:none}
-#catalog #tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:.5rem 0 .8rem}
-#catalog .chip{min-height:44px;min-width:0;justify-content:space-between;text-align:left;overflow-wrap:anywhere;line-height:1.2}
-@media(min-width:441px) and (max-width:860px){#catalog #tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:860px){.catalog .module-list{max-height:12rem}.card-nav a{order:-1;flex:0 0 100%;margin-left:0}}
-#q{scroll-margin-top:.75rem}
-@media(max-width:560px){.param-list{grid-template-columns:1fr}.guide-article-controls button{flex:1}.card-nav button,.card-nav a{padding:.38rem .5rem}.catalog select,.parameters input,.catalog input{font-size:16px}}
-
-.onstage{touch-action:pan-y}
-.empty-card{padding:clamp(1rem,3vw,2rem);align-self:start}.empty-card h2{margin:0 0 .45rem;font-size:1.55rem}.empty-card p{color:var(--muted);max-width:49ch}.list-empty{padding:.35rem 0}.list-empty button,.path-link{color:var(--jade);font:inherit;text-decoration:underline;text-underline-offset:.2em}.list-empty button{border:1px solid #495873;border-radius:.45rem;background:#1b2232;min-height:44px;padding:.3rem .6rem;cursor:pointer;margin:.2rem .35rem .2rem 0}.module-list a[aria-current="true"]::after{content:"Открыто";font-size:.72rem;color:var(--gold);font-weight:650;margin-top:.18rem}
-.game-path{border-left:2px solid var(--jade);background:#202a39;padding:.5rem .7rem;border-radius:0 .45rem .45rem 0;font-size:.88rem;margin:.75rem 0 .4rem;color:#e6edf7}.game-path strong{color:var(--jade);margin-right:.45rem}.compare-intro{margin:.25rem 0 .55rem;color:var(--muted);font-size:.88rem}.compare-intro strong{color:var(--jade)}.preset-table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.6rem 0 1rem}.preset-table caption{text-align:left;font-weight:750;margin:0 0 .45rem}.preset-table th,.preset-table td{border-bottom:1px solid #45516a;padding:.42rem .25rem;text-align:left;overflow-wrap:anywhere;line-height:1.38}.preset-table thead th{color:#f9d79a}.preset-table tbody th{color:var(--jade)}
-.voice-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:.65rem 0}.voice-steps li{background:#1b2837;border:1px solid #52627a;border-top:2px solid var(--jade);padding:.65rem;border-radius:.45rem;min-width:0}.voice-steps b,.voice-steps small{display:block}.voice-steps small{color:var(--muted);margin-top:.25rem}
-@media(max-width:860px){#main[data-guide-view="list"] .detail,#main[data-guide-view="list"] .empty-card{display:none!important}#main[data-guide-view="card"] .catalog,#main[data-guide-view="card"] .guide-intro,#main[data-guide-view="card"] .featured,#main[data-guide-view="card"] .help-cards{display:none!important}#main[data-guide-view="card"] .atlas{margin-top:.85rem}.catalog .module-list{max-height:min(56vh,25rem)}}
-@media(max-width:510px){.voice-steps{grid-template-columns:1fr}}
-.shot[data-art=capture] img{display:block;width:100%;height:100%;object-fit:cover}.param-item,.param-group{overflow-wrap:anywhere}</style><link rel="stylesheet" href="guide-visuals.css"><link rel="stylesheet" href="atlas.css"><style>
-/* Mobile flow from the Figma guide; desktop layout and catalog data are unchanged. */
-#more-categories,.guide-compact-label,.compare-touch-hint{display:none}
-@media(max-width:860px){
-  :root{--base:#10131d;--panel:#171d29;--raised:#222b3b;--line:#3a4659;--ink:#f6f1e9;--muted:#bbc5d4;--gold:#f6ba62;--jade:#83dab5}
-  body{background:var(--base)}
-  .wrap{width:calc(100% - 36px)}
-  .top-with-login .brand .crest{width:34px;height:34px}
-  .top-with-login .brand .wordmark{width:121px}
-  #main .guide-intro,#main[data-guide-view="card"] .guide-intro{display:block!important;padding:20px 0 16px}
-  .guide-intro .eyebrow{font-size:12px;letter-spacing:.12em;margin:0 0 12px}
-  .guide-intro h1{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:780;font-size:clamp(34px,10.25vw,48px);line-height:1.16;letter-spacing:-.042em;margin:0}
-  .guide-intro h1 em{display:block;color:inherit}
-  .guide-intro .lead{font-size:.92rem;margin:.75rem 0 0}
-  .guide-intro .stamp{margin-top:.64rem;display:inline-flex;gap:.45rem;align-items:center}
-  #main[data-guide-view="card"] .guide-intro{padding:16px 0 8px}
-  #main[data-guide-view="card"] .guide-intro > div{display:none}
-  #main[data-guide-view="card"] .guide-compact-label{display:block;color:var(--jade);font-size:12px;font-weight:750;letter-spacing:.11em;margin:0}
-  .compare-touch-hint{display:block;color:var(--muted);font-size:.875rem;margin:.5rem 0 0}
-  #stage[hidden] + .compare-touch-hint{display:none}
-  #main[data-guide-view="card"] .catalog{display:block!important}
-  #main[data-guide-view="card"] .catalog :is(.results-head,.module-list){display:none}
-  #main[data-guide-view="card"] .atlas{margin-top:0}
-  .atlas{gap:20px}
-  .catalog,.detail{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0}
-  .catalog-intro{display:none}
-  .catalog label[for="q"]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  #q{min-height:48px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:16px;padding:0 12px}
-  #catalog #tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:.65rem 0 .35rem}
-  #catalog .chip{flex-wrap:wrap;gap:3px;padding:7px 8px;min-height:44px;background:var(--raised);border:1px solid transparent;border-radius:9px;font-size:13px;font-weight:700}
-  #catalog .chip[aria-pressed="true"]{background:var(--gold);color:var(--base);border-color:var(--gold)}
-  #catalog .chip[aria-pressed="true"] small{color:inherit}
-  #catalog .chip:is([data-group="All"],[data-group="Render"],[data-group="Tools"]) small{display:none}
-  #catalog:not([data-expanded]) .chip:not([data-group="All"]):not([data-group="Render"]):not([data-group="Tools"]){display:none}
-  #more-categories{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .6rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;font:inherit;font-size:.875rem}
-  #main[data-guide-view="card"] .detail-head{padding:0 0 12px}
-  .detail-tag{color:var(--gold);font-size:12px;letter-spacing:.1em}
-  .detail-head h2{font-size:34px;line-height:1.13}
-  .detail .compare,.detail .parameters,.detail .guide-article-controls{padding-inline:0;margin-inline:0}
-  .detail .stage{aspect-ratio:354 / 194;border-radius:12px}
-  .detail .stage .divider{background:var(--ink)}
-  .detail .stage .divider span{background:var(--gold);color:var(--base);border-color:var(--base)}
-  .detail .card-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0 18px;gap:8px}
-  .detail .card-nav a{grid-column:1 / -1;order:0;justify-self:start;margin:0;padding-inline:12px}
-  .detail .card-nav :is(button,a){min-height:48px;border-radius:11px;justify-content:center;text-align:center;padding:8px;font-weight:700}
-  .detail #view-settings{background:var(--gold);border-color:var(--gold);color:var(--base)}
-  .detail :is(#compare-controls,.guide-article-controls) button{min-height:44px}
-  .detail .card-go{margin-left:0}
-}
-@media(max-width:365px){#catalog .chip{font-size:12px;padding-inline:5px}}
-</style><link rel="stylesheet" href="review-theme.css"></head>
-<body><a class="skip" href="#main">К содержанию</a>
-<header class="wrap top top-with-login">
-<a class="brand" href="index.html" aria-label="WinMasikDLC, главная"><img class="crest" src="mark.svg" alt="" width="42" height="42"><img class="wordmark" src="wordmark.svg" alt="" width="155" height="20"></a>
-<nav class="site-nav" aria-label="Разделы сайта">
-  <a href="interface.html">Интерфейс</a>
-  <a href="guide.html" aria-current="page">Справка</a>
-  <a href="voice.html">Голос</a>
-  <a href="install.html">Установка</a>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Справочник WinMasikDLC: поиск модулей, настройки и доступность в трёх версиях.">
+  <title>Справочник · WinMasikDLC</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="field-guide.css">
+  <script defer src="field.js"></script>
+  <script defer src="field-catalog.js"></script>
+  <script defer src="field-guide.js"></script>
+</head>
+<body class="field-site" data-page="guide">
+<a class="field-skip" href="#main">К содержанию</a>
+<header class="field-header">
+<div class="field-wrap field-header-grid">
+<a class="field-brand" href="index.html"><img src="mark.svg" alt="" width="34" height="34"><span>WinMasik<span>DLC</span></span></a>
+<nav aria-label="Основное меню" class="field-nav">
+<a href="index.html" data-nav="home">Главная</a>
+<a href="versions.html" data-nav="versions">Версии</a>
+<a href="guide.html" aria-current="page" data-nav="guide">Справка</a>
+<a href="interface.html" data-nav="interface">Интерфейс</a>
+<a href="install.html" data-nav="install">Установка</a>
 </nav>
-<a class="owner-entry" href="https://download.winmasik.ru/" rel="noreferrer" aria-label="Вход владельца">Вход владельца</a>
+<a class="field-owner" href="https://download.winmasik.ru/" rel="noreferrer">Вход владельца</a>
+</div>
 </header>
-<main id="main" class="wrap">
-<header class="guide-intro"><div><p class="eyebrow"><span aria-hidden="true"></span>Справочник клиента</p><h1>Модули и <em>настройки</em></h1><p class="lead">Ищи по русскому или английскому названию. Открой карточку, чтобы посмотреть эффект, узнать назначение модуля и найти его параметры.</p></div><div class="stamp"><b>Сборка №16</b><small id="inventory-count">Minecraft Java 1.21.11</small></div><p class="guide-compact-label">Справочник / Карточка модуля</p></header>
-<nav class="featured" aria-label="Быстрые примеры"><span>Попробуй:</span><a href="#Fog">Туман</a><a href="#Zoom">Приближение</a><a href="#HudEditor">HUD</a><a href="#Crosshair">Прицел</a><a href="#Shaders">Шейдеры</a></nav>
-<div class="atlas"><aside class="panel catalog" id="catalog" tabindex="-1" aria-label="Каталог модулей"><div class="catalog-intro"><h2>Разделы и модули</h2><p>Выбери раздел или начни вводить название.</p></div><label for="q">Поиск по модулям</label><input id="q" type="search" placeholder="Поиск: туман, прицел, Zoom…" autocomplete="off" spellcheck="false"><label for="category">Раздел</label><select id="category"></select><div id="tabs" class="tabs" role="group" aria-label="Фильтр по разделам"></div><button id="more-categories" type="button" aria-controls="tabs" aria-expanded="false">Все разделы</button><div class="results-head"><span id="count" role="status"></span><span>RU / EN</span></div><div class="module-list" id="list" aria-label="Список модулей"></div></aside>
-<article class="panel detail" id="detail" tabindex="-1" aria-labelledby="name">
-<div class="card-nav" role="group" aria-label="Содержимое карточки"><button type="button" id="view-demo" aria-controls="comparison" aria-pressed="true">До и после</button><button type="button" id="view-settings" aria-controls="parameters" aria-pressed="false">Настройки</button><a href="#catalog" id="back-catalog">↑ К списку и фильтрам</a></div><div class="detail-head"><div class="detail-tag"><span id="group"></span><span id="card-format" class="mode-help"></span></div><h2 id="name"></h2><span class="detail-original" id="original"></span><p id="description"></p><div id="game-path" class="game-path" hidden></div></div>
-<figure class="compare" id="comparison"><p class="compare-intro" id="compare-intro"></p><div id="specific-preview" hidden></div><div class="stage" id="stage"><div class="shot" id="before" aria-hidden="true"><div class="terrain-view"></div><div class="fx"></div><div class="overlay"></div></div><div class="shot after" id="after" aria-hidden="true"><div class="terrain-view"></div><div class="fx"></div><div class="overlay"></div></div><span class="level pre" aria-hidden="true">ДО</span><span class="level post" aria-hidden="true">ПОСЛЕ</span><div class="divider" id="surface" aria-hidden="true"><span>‹ ›</span></div></div>
-<p class="compare-touch-hint">Потяни разделитель на изображении</p><div class="ctrl" id="compare-controls"><button type="button" data-value="100">До</button><input id="range" type="range" min="0" max="100" value="50" aria-label="Сравнить до и после"><button type="button" data-value="0">После</button><button type="button" data-value="50" aria-label="Поровну">Поровну</button></div><figcaption class="guide-caption note" id="caption"></figcaption></figure>
-<section class="parameters" id="parameters" aria-labelledby="param-title" hidden>
-<h3 id="param-title">Настройки в сборке №16</h3><p class="parameter-intro">Справочник не меняет игру. Значения указаны только там, где их удалось сверить.</p>
-<div id="settings-extra" hidden></div><div id="param-find"><label for="param-q">Найти настройку в карточке</label><input id="param-q" type="search" spellcheck="false" placeholder="Название или описание"></div>
-<p class="param-count" id="param-count" role="status"></p><div id="param-list"></div><p class="note">Общие действия, если они доступны: включение, выключение и назначение горячей клавиши находятся в карточке модуля в игре.</p>
-</section>
-<nav class="guide-article-controls" aria-label="Соседние карточки"><button type="button" id="previous">‹ Предыдущий</button><button type="button" id="next">Следующий ›</button></nav>
-<a class="card-go" href="install.html">Установка сборки №16 →</a></article><section class="panel empty-card" id="card-empty" hidden aria-labelledby="card-empty-title"><h2 id="card-empty-title"></h2><p id="card-empty-copy"></p></section></div>
-<section class="help-cards" aria-label="Частые вопросы"><details class="panel"><summary>Где найти настройку в игре?</summary><p>Открой меню WinMasikDLC и введи название из карточки в поиск. Отдельные инструменты находятся в оформлении, редакторе HUD или настройках графики.</p></details><details class="panel"><summary>Почему в игре выглядит иначе?</summary><p>На сайте иллюстрации и схемы, не кадры из игры. Результат зависит от мира, настроек и, для шейдеров, от выбранного пакета.</p></details><details class="panel"><summary>Что учитывать на сервере?</summary><p>Сначала проверь правила сервера. Карточка описывает назначение функции, но не обещает совместимость. Для первых проб используй свой одиночный мир.</p></details></section>
-<noscript><p>Для интерактивного справочника нужен JavaScript. <a href="interface.html">Открыть обзор интерфейса</a>.</p></noscript>
-</main><footer class="wrap footer"><a class="brand" href="index.html" aria-label="WinMasikDLC, главная"><img class="crest" src="mark.svg" width="32" height="32" alt=""><img src="wordmark.svg" width="132" height="17" alt=""></a><span>Справка по тестовой сборке №16</span></footer>
-<script type="application/json" id="inventory">[["Aimbot","Автонаведение","Combat","Когда игровой экран свободен и соблюдены требования Requires, модуль выбирает цель в пределах Range. Настройки Axis ограничивают оси поворота, а AngleSmooth задаёт способ сглаживания."],["AutoArmor","Автовыбор брони","Combat","Сравнивает доступную экипировку и меняет надетые предметы. Автоматический выбор не всегда совпадает с предпочтением игрока."],["AutoBow","Автовыстрел из лука","Combat","Управляет моментом отпускания тетивы. Не заменяет наличие стрел и не гарантирует попадание."],["AutoClicker","Автонажатия","Combat","Повторяет действия мыши вместо серии ручных нажатий. Не определяет, разрешено ли такое поведение на конкретном сервере."],["AutoGolemRepair","Авторемонт големов","World","Тратит железные слитки на восстановление здоровья ближайшего подходящего голема. Без слитков ремонт не выполняется."],["AutoLeave","Автовыход","Combat","Разрывает соединение при настроенном пороге здоровья. Это не откат событий и не гарантия, что персонаж останется в безопасности."],["AutoBuff","Автоусиления","Player","Использует подходящие предметы для получения эффектов. Сам не создаёт расходники и не восполняет израсходованные предметы."],["AutoRod","Автоудочка","Combat","Управляет использованием удочки в боевых ситуациях. Требует доступной удочки и не заменяет обычное рыболовство."],["AutoWeapon","Автовыбор оружия","Combat","Переключает оружие из доступного набора. Применяется к выбору предмета, а не к его улучшению или зачарованию."],["FakeLag","Имитация задержки","Combat","Меняет время отправки части данных о движении. Это не исправляет плохой интернет и может вызвать рассинхронизацию."],["Criticals","Критические удары","Combat","Автоматизирует поведение, связанное с критическими ударами. Сервер сам решает, какой урон засчитать."],["Hitbox","Зоны попадания","Combat","Меняет обработку области попадания у целей. Не делает модель крупнее для других игроков и может не поддерживаться сервером."],["KillAura","Аура атак","Combat","Фильтры целей, дистанция, требования и режим критического удара определяют, кого и когда атакует клиент. Действие учитывает открытый инвентарь согласно выбранным настройкам. Для проверки попадания нужна доступная цель."],["TpAura","Аура телепортации","Combat","Совмещает автоматический выбор цели и попытку быстро изменить позицию возле неё. Такое поведение может быть отклонено сервером."],["SuperKnockback","Усиленное отбрасывание","Combat","Меняет поведение ударов, связанных с отбрасыванием. Итоговое смещение цели определяет сервер."],["TimerRange","Таймер по дистанции","Combat","Меняет локальный темп действий при определённом расстоянии до цели. Не изменяет скорость работы удалённого сервера."],["TickBase","Управление тиками","Combat","Меняет локальный ритм обработки игрового времени в отдельных ситуациях. Серверное время таким способом не подчиняется клиенту."],["Velocity","Параметры отбрасывания","Combat","Меняет реакцию персонажа на полученный импульс. Не обязательно отменяет урон, который вызвал отбрасывание."],["Backtrack","Прошлые позиции","Combat","Меняет обработку данных о недавних позициях цели. На сервере такое поведение может не поддерживаться или нарушать правила."],["SwordBlock","Блок мечом","Combat","Связан со старой механикой блокирования мечом. В обычном современном профиле не заменяет щит во всех ситуациях."],["AutoShoot","Автострельба","Combat","Проверяет видимость цели, доступный предмет и готовность наведения. Код предусматривает паузу при работе KillAura. Выбор предмета и момент броска меняются настройками модуля."],["KeepSprint","Сохранение бега","Combat","Помогает сохранять режим бега при действиях, которые обычно его прерывают. Не отменяет другие причины остановки."],["MaceKill","Удар булавой","Combat","Обработчик проверяет предмет в основной руке. Результат удара зависит от цели, окружения и обработки действия игрой."],["NoMissCooldown","Без задержки после промаха","Combat","Меняет обработку задержки после промаха. Не делает сам промах попаданием и не отменяет серверные ограничения."],["AbortBreaking","Сохранение прогресса ломания","World","Полезно, если приходится отвлекаться от одного блока и затем возвращаться к нему. Не восстанавливает уже исчезнувший блок."],["AntiReducedDebugInfo","Полные данные отладки","Network","Возвращает дополнительные сведения на экран отладки, где это возможно. Не показывает информацию, которую игра вообще не получила."],["AntiHunger","Снижение расхода сытости","Player","Влияет на взаимодействие с механикой расхода сытости. Не добавляет еду в инвентарь и не гарантирует бесконечную сытость."],["Clip","Проход сквозь блоки","Movement","Меняет положение персонажа относительно ближайших препятствий. Результат зависит от того, разрешает ли такое движение мир."],["ExtendedFirework","Продлённое ускорение ракетой","Movement","Меняет действие ускорения фейерверка при полёте. Сам фейерверк всё равно расходуется, если используется."],["ResetVL","Сброс уровня нарушений","Network","Экспериментальная функция для устаревших серверных проверок. Не гарантирует отмену предупреждений или наказаний."],["Damage","Получение урона","Player","Пытается нанести урон собственному персонажу. Это не лечение и не способ уменьшить входящий урон."],["Disabler","Отключение проверок","Network","Экспериментальная функция вмешательства в серверные проверки. Она может нарушать правила игры и приводить к разрыву соединения."],["GhostHand","Призрачная рука","World","Меняет обработку взаимодействия с блоками за препятствием. Это не обычное взаимодействие и сервер может его отклонить."],["Kick","Принудительный выход","Network","Сам инициирует разрыв текущего подключения. Это не инструмент исключения другого игрока с сервера."],["MoreCarry","Дополнительные слоты","Player","Использует дополнительные слоты интерфейса как временное место для вещей. На клиенте это не делает обычный инвентарь больше."],["MultiActions","Одновременные действия","World","Позволяет совмещать действия, которые игра обычно выполняет раздельно. Сервер может по-прежнему проверять их независимо."],["NewChunks","Новые чанки","World","Клиент анализирует поступившие данные чанков и отмечает найденные области. Метка служит ориентиром для исследования мира."],["NameCollector","Сбор имён","Network","Собирает имена игроков, которых видит клиент. Список не является полной выгрузкой учётных записей сервера."],["NoPitchLimit","Без ограничения наклона","Render","Снимает обычное визуальное ограничение наклона взгляда. Может приводить к необычному положению камеры или модели."],["PingSpoof","Имитация пинга","Network","Меняет отдельные показатели или поведение сетевой задержки. Это не улучшает реальное качество интернет-соединения."],["Plugins","Плагины","Network","Показывает сведения о серверных дополнениях, доступные клиенту. Результат может быть неполным и не даёт доступа к серверу."],["PortalMenu","Меню в портале","Player","Позволяет работать с поддерживаемыми окнами рядом с порталом. Сам процесс перехода между мирами от этого не отключается."],["SleepWalker","Ходьба во сне","Movement","Меняет движение и положение персонажа, связанное с позой сна. Не ускоряет смену ночи в мире."],["VehicleOneHit","Разрушение транспорта одним ударом","Combat","Пытается ускорить разрушение транспортного средства. Сервер может потребовать обычное число ударов."],["ClickTp","Телепортация по нажатию","Movement","Попытка переместиться к точке, на которую направлен взгляд. Перемещение не универсально и может быть отклонено сервером."],["TimeShift","Сдвиг времени","Player","Экспериментально меняет временную обработку некоторых состояний. Эффект зависит от версии и правил мира, не гарантируя лечение."],["Teleport","Телепортация","Movement","Хранит параметры клиентского перемещения к заданной точке. Не выдаёт права на серверную команду и не гарантирует принятие позиции."],["Phase","Фазовое перемещение","Movement","Экспериментальная функция столкновений с блоками. Сервер может не принять изменение позиции, а использование может нарушить правила."],["YggdrasilSignatureFix","Подписи скинов Yggdrasil","Network","Меняет проверку подписей данных скинов и тем самым ослабляет проверку их происхождения. На доверенных официальных профилях обычно не нужен."],["DankBobbing","Усиленное покачивание","Render","Усиливает визуальное покачивание во время движения. Не меняет саму траекторию или скорость игрока."],["Derp","Необычные повороты головы","Fun","Создаёт необычные движения головы персонажа для наблюдателей. Это не настройка чувствительности мыши или плавности камеры."],["Notebot","Музыка нотных блоков","Fun","Требуются загруженная песня и подходящие нотные блоки. При отсутствии необходимых условий модуль может сам выключиться."],["SkinDerp","Мигание скина","Fun","Переключает отображение слоёв скина, создавая мерцание. Без дополнительных слоёв эффект может не быть заметен."],["HandDerp","Чередование рук","Fun","Быстро меняет, какая рука отображается как основная. Это не перебрасывает предметы между слотами инвентаря."],["Twerk","Ритмичные приседания","Fun","Повторяет смену положения стоя и присев. Не даёт бонусов к скорости или прочности и может быть заметен другим игрокам."],["Vomit","Выбрасывание предметов","Fun","Выбрасывает предметы из инвентаря обычными игровыми действиями. Перед включением важно проверить, что нужные вещи не попадут под выбор."],["AutoConfig","Автовыбор конфигурации","Tools","Может загрузить другой набор параметров при смене сервера. Из-за этого сочетание включённых модулей может измениться без ручного переключения."],["GUICloser","Закрытие окон","Player","Закрывает подходящие окна интерфейса автоматически. Не отменяет уже подтверждённые в них действия."],["BookBot","Автозаполнение книг","Player","Автоматизирует заполнение страниц книги. Для записи нужна подходящая книга, а правила хранения текста остаются игровыми."],["AntiBot","Фильтр ботов","Combat","Помечает подозрительные сущности, чтобы другие функции клиента могли их не учитывать. Автоматическая оценка не всегда отличает бота от игрока."],["BetterTab","Улучшенный список игроков","Social","Меняет оформление списка игроков, который открывается по Tab. Отображает только данные, доступные клиенту."],["ItemScroller","Быстрое перемещение предметов","Player","Ускоряет перенос предметов между слотами при работе с открытым инвентарём. Не увеличивает вместимость контейнера."],["BetterChat","Улучшенный чат","Social","Собирает улучшения отображения и поведения окна чата. Не делает локальные изменения оформления видимыми другим игрокам."],["ElytraTarget","Преследование на элитрах","Combat","Меняет управление полётом относительно выбранной цели. Не гарантирует сохранение безопасной траектории."],["Macros","Макросы","Tools","Привязывает заранее заданные действия к клавишам. Если макрос включает сообщение, оно может быть отправлено в чат."],["MiddleClickAction","Действие средней кнопки","Player","Назначает дополнительное действие на среднюю кнопку мыши. Не меняет остальные кнопки ввода."],["InventoryTracker","Отслеживание инвентаря","Player","Отображает наблюдаемые сведения об экипировке и предметах других игроков. Это не гарантирует доступ к их полному инвентарю."],["NameProtect","Скрытие имён","Social","Маскирует выбранные имена на твоём экране, например для записи видео. Не меняет ник в аккаунте или у других игроков."],["TextFieldProtect","Защита текста в полях","Social","Скрывает чувствительный ввод на экране по заданным шаблонам. Это не шифрует текст и не делает передачу на сервер безопасной."],["Notifier","Уведомления","Tools","Собирает уведомления о поддерживаемых игровых событиях. Не регистрирует всё происходящее на сервере без данных от игры."],["Spammer","Повтор сообщений","Social","Повторяет заданные сообщения в чате. Частая отправка может мешать другим игрокам и нарушать правила сервера."],["AutoAccount","Автовход в аккаунт","Network","Работает с отдельной авторизацией, которую запрашивают некоторые серверы. Это не вход в аккаунт Microsoft и не способ восстановить пароль."],["Teams","Команды игроков","Combat","Помогает исключить участников своей команды из автоматического выбора целей. Точность зависит от того, как сервер обозначает команды."],["ElytraSwap","Смена элитр","Player","При активации выбирает доступный предмет экипировки и затем выключается. Если подходящей экипировки нет, проверяйте содержимое инвентаря."],["AutoChatGame","Автоответы в играх чата","Social","Может отправлять текст игровых заданий в настроенную внешнюю службу. Для работы нужен доступ к ней; ответы могут быть ошибочными."],["ReportHelper","Помощник жалоб","Social","Помогает пройти интерфейс отправки жалобы на поддерживаемом сервере. Жалоба может быть отправлена от имени игрока."],["TargetLock","Фиксация цели","Combat","Ограничивает выбор одной определённой целью. Сам по себе не повышает дальность или силу атаки."],["AutoPearl","Автобросок жемчуга","Combat","Автоматизирует бросок жемчуга в ответ на бросок цели. Не гарантирует совпадение точки приземления."],["AntiStaff","Распознавание модераторов","Network","Выводит предупреждения на основе признаков, доступных клиенту. Это предположение, а не подтверждение того, что модератор наблюдает."],["FlagCheck","Проверка срабатываний","Network","Выводит уведомления о замеченных клиентом признаках серверной проверки. Это диагностический сигнал, а не точная причина наказания."],["PacketLogger","Журнал пакетов","Network","Журналирует доступные клиенту сетевые сообщения для диагностики. В журнале могут оказаться данные сервера, поэтому проверяй его перед пересылкой."],["DebugRecorder","Запись отладки","Network","Записывает технические данные для разбора поведения клиента. Перед пересылкой записи стоит проверить, нет ли в ней личной информации."],["AntiCheatDetect","Распознавание античита","Network","Показывает предположения о типе серверной проверки. Сообщение не означает, что клиент точно определил конфигурацию сервера."],["EasyPearl","Прицельный бросок жемчуга","Movement","Упрощает использование жемчуга Края в направлении взгляда. Точка приземления всё равно зависит от траектории и препятствий."],["AirJump","Прыжок в воздухе","Movement","Даёт дополнительное вертикальное движение после отрыва от поверхности. В обычной игре такой прыжок недоступен, поэтому сервер может его не принять."],["AntiBounce","Без отскока","Movement","Подавляет мешающий автоматический отскок при контакте с некоторыми блоками. Обычный прыжок по кнопке остаётся отдельным действием."],["AntiLevitation","Защита от левитации","Movement","Пытается убрать нежелательное изменение движения от эффектов. Клиентское поведение и состояние эффекта на сервере могут отличаться."],["AutoDodge","Автоуклонение","Combat","Реагирует на летящие снаряды движением персонажа. В тесном месте уклониться может быть невозможно."],["AvoidHazards","Избегание опасностей","Movement","Ограничивает движение в сторону опасных участков. Не даёт иммунитета к уже полученному урону или наложенным эффектам."],["BlockBounce","Отскок от блоков","Movement","Меняет реакцию персонажа при соприкосновении с подходящими блоками. Срабатывание зависит от поверхности и состояния персонажа."],["BlockWalk","Ходьба по блокам","Movement","Меняет перемещение по поверхностям со сложной формой. Не перестраивает эти блоки и не делает пустоту проходимой."],["ElytraRecast","Повторное раскрытие элитр","Movement","Помогает возобновить планирование, когда оно прервалось. Не выдаёт крылья и не ремонтирует их."],["ElytraFly","Полёт на элитрах","Movement","Меняет управление полётом на элитрах. Для обычной работы нужны надетые элитры и возможность лететь в текущем мире."],["Fly","Полёт","Movement","Меняет движение так, чтобы персонаж мог подниматься и перемещаться по воздуху. Не меняет игровой режим и не выдаёт разрешение на полёт."],["Freeze","Остановка движения","Movement","Удерживает персонажа на месте, ограничивая его движение. Другие сущности и игровой мир не останавливаются."],["HighJump","Высокий прыжок","Movement","Меняет вертикальную часть прыжка. Не даёт иммунитета к урону при последующем падении."],["InventoryMove","Движение с инвентарём","Movement","Позволяет двигать персонажа, пока на экране открыт инвентарь. Допустимость такого ввода зависит от текущего сервера."],["LiquidWalk","Ходьба по жидкости","Movement","Меняет движение по поверхности жидкости. Это не выдаёт дыхание под водой и не даёт иммунитета к лаве."],["LongJump","Дальний прыжок","Movement","Увеличивает горизонтальное перемещение при прыжке. Не защищает от падения, если точка приземления выбрана неверно."],["NoClip","Движение без столкновений","Movement","Пытается изменить обработку столкновений с препятствиями. Режим не даёт доступа к игре или областям, запрещённым сервером."],["NoJumpDelay","Прыжок без задержки","Movement","Сокращает локальную паузу между прыжками. Не изменяет высоту прыжка и не добавляет прыжок в воздухе."],["NoPose","Без смены позы","Movement","Изменяет обработку поз на старых протоколах. Не переключает игровой режим и не является настройкой анимации всех игроков."],["NoPush","Без расталкивания","Movement","Ограничивает нежелательное смещение от толчков. Это не то же самое, что отключение урона или отдачи от удара."],["NoSlow","Без замедления","Movement","Ослабляет замедление в поддерживаемых ситуациях. Не делает ускорение универсальным для всех эффектов и поверхностей."],["NoWeb","Без замедления в паутине","Movement","Снижает влияние паутины на движение. Не удаляет паутину из мира и не меняет поведение других игроков."],["Parkour","Паркур","Movement","Выбирает момент автоматического прыжка у края. Не рассчитывает безопасную точку приземления и не гарантирует прохождение препятствия."],["EntityControl","Управление ездовыми существами","Movement","Меняет ввод при езде на объектах, которыми обычно управляют с помощью предметов. Сервер может не принять нестандартное управление."],["SafeWalk","Безопасная ходьба","Movement","Тормозит движение у края, чтобы случайно не шагнуть вниз. Не страхует от всех падений, особенно после отрыва от блока."],["Sneak","Приседание","Movement","Удерживает режим приседания без непрерывного нажатия кнопки. Ограничения движения при приседании могут сохраниться."],["Speed","Скорость движения","Movement","Меняет темп движения персонажа. Это не ускоряет загрузку игры или ответ сервера."],["Sprint","Бег","Movement","Автоматически включает бег при подходящих условиях. Не прибавляет сытость и не убирает все причины остановки."],["Step","Подъём на ступеньку","Movement","Упрощает преодоление перепада по высоте. Максимальная высота зависит от текущего движения и ограничений мира."],["ReverseStep","Быстрый спуск со ступеньки","Movement","Ускоряет спуск с края блока. Меняет движение вниз, но не защищает от урона при падении."],["Strafe","Боковое движение","Movement","Меняет боковое управление персонажем, пока он находится в воздухе. Это не то же самое, что изменение силы прыжка."],["TerrainSpeed","Скорость по поверхностям","Movement","Меняет движение на поддерживаемых типах поверхности. На других поверхностях обычные настройки движения могут не измениться."],["VehicleBoost","Ускорение транспорта","Movement","Меняет движение персонажа при выходе из транспорта. Само транспортное средство при этом не получает постоянного ускорения."],["VehicleControl","Управление транспортом","Movement","Меняет способ управления лодкой, верховым животным или другим транспортом. Разрешённые действия всё равно проверяет сервер."],["Spider","Подъём по стенам","Movement","Пытается добавить вертикальное движение при контакте со стеной. Работу нестандартного перемещения может ограничить сервер."],["TargetStrafe","Движение вокруг цели","Combat","Меняет траекторию движения относительно выбранной цели. Участки рельефа и препятствия всё равно остаются на пути."],["Anchor","Якорь","Movement","Влияет на позиционирование рядом с углублениями в блоках. Это помощь в перемещении, а не защита от самого взрыва."],["AntiVoid","Защита от падения в пустоту","Movement","Реагирует на риск падения за пределы мира. Это страховка в отдельных ситуациях, а не гарантия спасения или возврата предметов."],["AntiAFK","Защита от бездействия","Player","Имитирует активность, пока игрок не управляет персонажем. Это не гарантирует, что сервер оставит игрока подключённым."],["AntiExploit","Защита от эксплойтов","Network","Защитная функция для обработки некоторых нежелательных воздействий со стороны сервера. Не заменяет обновление игры и использование доверенных серверов."],["AutoBreak","Автоломание","World","Работает с блоком под прицелом, а не со всей областью вокруг. Результат зависит от инструмента и доступности блока."],["AutoFish","Авторыбалка","Player","Реагирует на поклёвку и управляет использованием удочки. Не повышает автоматически редкость улова."],["AutoRespawn","Автовозрождение","Player","Проходит экран смерти и возвращает персонажа в игру. Не возвращает потерянные при смерти предметы."],["AutoWindCharge","Автозаряд ветра","Movement","Связывает удержание прыжка с использованием доступного заряда ветра. Без заряда автоматическое подбрасывание не произойдёт."],["Offhand","Вторая рука","Player","Управляет предметами во второй руке. Это дополнительный слот персонажа, а не смена основной руки на экране."],["AutoShop","Автопокупка","Player","Автоматизирует часть покупок в поддерживаемых магазинах мини-игр. Стоимость и доступность предметов определяет сам сервер."],["AutoWalk","Автоходьба","Movement","Удерживает движение вперёд за игрока, пока модуль работает. Не строит маршрут и не распознаёт безопасную дорогу."],["Blink","Скачок позиции","Movement","Меняет обмен данными о движении с сервером. Видимые у других игроков скачки позиции не означают, что это обычная телепортация."],["ChestCleaner","Очистка сундуков","Player","Убирает предметы, которые считает ненужными, при работе с контейнером. Перед использованием стоит учитывать риск потери предметов."],["ChestStealer","Изъятие из сундуков","Player","Перекладывает предметы из открытого контейнера в инвентарь. Срабатывание ограничено доступом к контейнеру и свободными слотами."],["Eagle","Приседание у края","Movement","Автоматически включает приседание возле края. Упрощает движение у границы блока, но не гарантирует защиту от падения."],["FastExp","Быстрое получение опыта","Player","Проверяет состояние брони и наличие бутылочек опыта. Действие зависит от выбранного способа использования и доступных предметов."],["FastUse","Быстрое использование","Player","Меняет темп действий с поддерживаемыми предметами. Не все предметы и серверы реагируют одинаково."],["InventoryCleaner","Очистка инвентаря","Player","Сортирует содержимое и может выбрасывать предметы, посчитанные лишними. Автоматический выбор может не совпасть с тем, что игрок хотел оставить."],["NoBlockInteract","Без взаимодействия с блоками","World","Подавляет действие взаимодействия с блоками. Это может помешать открыть контейнер или использовать другой интерактивный блок."],["NoEntityInteract","Без взаимодействия с сущностями","World","Подавляет часть действий взаимодействия с сущностями. Это отдельная настройка от отключения взаимодействий с блоками."],["NoFall","Без урона от падения","Movement","Пытается переопределить обработку падения. Защита зависит от правил мира и не отменяет другие источники урона."],["NoRotateSet","Без принудительного поворота","Render","Пытается сохранить собственное направление взгляда при серверной корректировке. Состояние камеры и сервера может разойтись."],["NoSlotSet","Без принудительной смены слота","Player","Пытается удерживать выбранный слот, когда сервер просит его поменять. Не добавляет новых слотов и не защищает предметы от расхода."],["Reach","Дальность удара","Player","Для сущностей используется отдельная группа Entity. Прибавка к дистанции действия с блоком задаётся через BlockRangeIncrease."],["AutoQueue","Автовход в очередь","Network","Помогает повторно вставать в очередь в поддерживаемых мини-играх. На сервере с другим меню или сообщениями может не сработать."],["SmartEat","Умное питание","Player","Сам использует подходящую еду при снижении сытости. Требует запас еды и не срабатывает на предметах, которые нельзя съесть."],["Replenish","Пополнение стопок","Player","Перекладывает подходящие предметы из инвентаря в панель быстрого доступа. Когда запас исчерпан, пополнение не происходит."],["PotionSpoof","Имитация эффектов зелий","Player","Экспериментально меняет обработку некоторых эффектов зелий. Сервер может не признать эффект, которого персонаж не получил обычным способом."],["Animations","Анимации","Render","Влияет на то, как выглядят движения и действия на экране. Не меняет прочность предметов, силу удара или состояние мира."],["AntiBlind","Устранение слепоты","Render","Снижает влияние отвлекающих экранных эффектов на читаемость изображения. Не обязательно снимает сам эффект с персонажа."],["BetterInventory","Улучшенный инвентарь","Render","Меняет удобство и внешний вид экрана инвентаря. Содержимое слотов и количество предметов сами по себе не меняются."],["BlockESP","Подсветка блоков","Render","Обозначает выбранные виды блоков в окружении. Не создаёт блоки и не добавляет неизвестные клиенту части мира."],["BlockOutline","Контур блока","Render","Меняет оформление контура блока под прицелом. Подходит для более заметного выделения, не увеличивая дальность взаимодействия."],["Breadcrumbs","След движения","Render","Рисует след пройденного маршрута на экране. Другие игроки его не видят, а сами блоки маршрута не меняются."],["CameraClip","Камера сквозь блоки","Render","Меняет поведение камеры от третьего лица возле препятствий. Персонаж при этом не проходит через стену."],["ClickGui","Меню модулей","Tools","Открывает настройки клиента: категории, поиск, избранное и карточки модулей."],["DamageParticles","Частицы урона","Render","Показывает изменения здоровья отдельными визуальными отметками. Не корректирует само здоровье и не подтверждает размер серверного урона."],["Particles","Частицы","Render","Настраивает декоративные частицы при игровых событиях. Большое число эффектов может загружать видеокарту, но не менять урон."],["ESP","Подсветка сущностей","Render","Добавляет заметные метки для подходящих сущностей. Метки меняют картинку только на стороне клиента."],["LogoffSpot","Метки выхода игроков","Render","Отмечает последнее наблюдаемое место, где исчез игрок. Метка не доказывает, что игрок именно вышел с сервера."],["FreeCam","Свободная камера","Render","Отделяет камеру от персонажа для локального осмотра окружения. Сам персонаж остаётся на месте, а дальность загрузки мира не увеличивается."],["SmoothCamera","Плавная камера","Render","Сглаживает повороты камеры, чтобы убрать резкие движения. Прицел может восприниматься более инерционным."],["FreeLook","Свободный обзор","Render","Позволяет менять направление обзора отдельно от направления персонажа. Полезно, когда хочется оглядеться без смены курса."],["FullBright","Полная яркость","Render","Осветляет картинку для лучшей видимости в темноте. Не ставит источники света и не меняет реальный уровень освещения блоков."],["HoleESP","Подсветка углублений","Render","Обозначает подходящие углубления в блоках. Метка не гарантирует, что место безопасно в текущей ситуации."],["Hud","Экранные индикаторы","Render","Управляет дополнительными блоками поверх игры. Расположение и масштаб меняются в редакторе HUD."],["WinMasikVoice","Голосовое управление","Tools","В мире с активным окном удерживайте F8 и произнесите команду. Ввод текста блокирует запись. При отключении или потере условий клиент отменяет захват. Нужны Windows x64, модель и микрофон. Привязка модуля и клавиша записи имеют разное назначение."],["Hats","Шляпы","Render","Добавляет декоративную модель над персонажем. Такой головной убор не считается игровой бронёй."],["ItemESP","Подсветка предметов","Render","Делает заметнее предметы, лежащие в мире. Не подбирает их автоматически и не находит предметы внутри контейнеров."],["ItemTags","Подписи предметов","Render","Добавляет метки с информацией над лежащими предметами. По ним проще отличать предметы и количество без подбора."],["JumpEffect","Эффект прыжка","Render","Рисует локальный эффект под ногами при прыжке. Не меняет высоту прыжка или скорость движения."],["MobOwners","Владельцы мобов","Render","Показывает сведения о владельце или создателе сущности, когда игра их предоставляет. Не раскрывает данные, которых нет у клиента."],["MurderMystery","Тайна убийства","Render","Даёт визуальные подсказки для соответствующей мини-игры. Роль выводится по игровым признакам и может быть определена неверно."],["HitFX","Эффекты попадания","Render","Добавляет заметный эффект при зарегистрированном попадании. Не увеличивает силу удара и не служит точным измерителем урона."],["Nametags","Таблички имён","Render","Оформляет подписи над сущностями и может добавлять сведения к имени. Меняется только локальный внешний вид."],["CombineMobs","Группировка мобов","Render","Упрощает отображение близко расположенных сущностей. Они не объединяются физически и продолжают существовать по отдельности."],["Aspect","Соотношение сторон","Render","Меняет пропорции изображения в окне. Не изменяет реальную форму блоков, дальность до объектов или размеры хитбоксов."],["AutoF5","Автосмена вида","Render","Переключает перспективу при взаимодействии с определёнными окнами. Меняет вид с камеры, а не положение персонажа."],["Chams","Цвет моделей игроков","Render","Накладывает специальную отрисовку на модели выбранных сущностей. Это визуальный эффект, а не изменение формы или здоровья."],["BedPlates","Блоки вокруг кровати","Render","Добавляет визуальную информацию о защите кровати. Это подсказка, а не проверка прочности или гарантированный полный список блоков."],["NoBob","Без покачивания","Render","Убирает визуальное покачивание камеры при движении. Скорость шага и положение персонажа от этого не меняются."],["NoFov","Постоянный угол обзора","Render","Уменьшает изменение угла обзора при действиях вроде бега. Движение персонажа остаётся прежним."],["NoHurtCam","Без тряски от урона","Render","Убирает резкий поворот камеры при получении урона. Сам урон по-прежнему применяется по правилам игры."],["NoSwing","Без взмаха руки","Render","Скрывает анимацию взмаха или меняет её отображение. Само действие не отменяется только из-за отсутствия картинки."],["CustomAmbience","Атмосфера мира","Render","Меняет локальную картинку мира: небо, освещение, туман, время суток или погоду. Сервер и другие игроки этих изменений не получают."],["ProphuntESP","Подсветка в игре «Прятки»","Render","Добавляет подсветку объектов в поддерживаемом режиме поиска предметов. Не предназначен для универсальной подсветки в каждом мире."],["QuickPerspectiveSwap","Быстрая смена вида","Render","Ускоряет переключение между доступными ракурсами камеры. Персонаж в мире остаётся в той же позиции."],["Radar","Радар","Render","Показывает направления на подходящие сущности в отдельном виджете. Не является картой всего сервера и не подгружает дальние области."],["Rotations","Повороты","Render","Показывает направление, которое клиент связывает с поворотом персонажа. Оно может отличаться от направления локальной камеры."],["SilentHotbar","Скрытое переключение панели","Render","Разделяет видимый слот и временный выбор предмета для действий клиента. Это не добавляет предметы или слоты."],["StorageESP","Подсветка хранилищ","Render","Подсвечивает блоки-контейнеры. Не раскрывает их содержимое, если оно не было доступно клиенту."],["TNTTimer","Таймер динамита","Render","Помечает активированный динамит и помогает оценить оставшееся время. Не обезвреживает заряд и не меняет момент взрыва."],["Tracers","Линии к сущностям","Render","Рисует линии в направлении подходящих объектов. Это локальная разметка экрана, а не изменение положения целей."],["Trajectories","Траектории","Render","Рисует ожидаемый путь снаряда и примерную точку падения. Реальная траектория может отличаться из-за движения и препятствий."],["TrueSight","Видимость скрытых объектов","Render","Меняет видимость некоторых скрытых элементов в локальной картинке. Не добавляет сущности, о которых сервер не сообщил клиенту."],["VoidESP","Подсветка пустоты","Render","Отмечает опасные разрывы поверхности вокруг. Подсветка предупреждает, но не удерживает персонажа от падения."],["XRay","Рентген","Render","Меняет отрисовку блоков, оставляя выбранные типы заметными. Не добывает их и не получает данные о незагруженных участках."],["Debug","Отладка","Network","Выводит технические сведения о работе клиента. При обычной игре этот режим можно оставить выключенным."],["Zoom","Приближение","Render","Угол Zoom задаёт целевой обзор. Scroll разрешает менять приближение, Transition и DurationFactor управляют переходом. В проверенном демомире после отключения вернулся прежний масштаб."],["ItemChams","Цвет моделей предметов","Render","Меняет визуальный эффект на моделях предметов. Не добавляет зачарования и не меняет свойства предмета."],["CrystalView","Вид кристаллов","Render","Меняет визуальное представление кристаллов Края. Не меняет радиус их взрыва или нанесённый урон."],["SkinChanger","Замена скина","Render","Заменяет отображаемый скин только на твоём экране. Другие игроки по-прежнему видят скин, предоставленный игрой."],["ProtectionZones","Зоны защиты","Render","Помогает оценить границы действия поддерживаемых блоков защиты. Реальные права доступа определяет сервер, а не подсветка."],["Crosshair","Прицел","Render","В режиме Circle доступны настройки кольца. В режиме CS2 толщина перекрестия находится в группе Crosshair. После отключения возвращается игровой прицел."],["AirPlace","Установка блоков в воздухе","World","Меняет условие, при котором клиент пытается поставить блок без привычной точки опоры. Возможность размещения зависит от правил мира."],["AutoBuild","Автостройка","World","Автоматизирует размещение блоков для заданного типа постройки. Место, запас материалов и правила мира по-прежнему важны."],["AutoDisable","Автоотключение модулей","Tools","Отключает выбранные возможности при заданных событиях. Полезно, если режим должен перестать действовать после смены состояния игры."],["AutoFarm","Автоферма","World","Автоматизирует часть действий по сбору в мире. Не заменяет запас подходящих инструментов и свободное место в инвентаре."],["AutoTool","Автовыбор инструмента","World","Подбирает инструмент под блок, с которым работает игрок. Не выдаёт недостающие инструменты и не восстанавливает их прочность."],["CrystalAura","Аура кристаллов","Combat","Автоматизирует действия с кристаллами Края. Возможны взрывы и урон своему персонажу; применение зависит от правил сервера."],["FastBreak","Быстрое ломание","World","Меняет темп добычи блоков. Результат зависит от блока, инструмента и того, что разрешает сервер."],["FastPlace","Быстрая установка блоков","World","Сокращает задержку между попытками разместить блок. Нужны блоки в инвентаре и места, куда их можно установить."],["Fucker","Действия с выбранными блоками","World","Автоматизирует действия с выбранными блоками в окружении. Это может затронуть чужие постройки, поэтому результат и разрешения важно учитывать."],["AutoTrap","Автоловушка","Combat","Автоматизирует действия по ограничению движения цели. Поведение зависит от выбранного режима и доступных предметов."],["BlockTrap","Ловушка из блоков","Combat","Автоматизирует размещение блоков рядом с целью. Не гарантирует, что размещение разрешено или что цель окажется заперта."],["NoSlowBreak","Без замедления ломания","World","Меняет скорость добычи при условиях, обычно замедляющих её. Сервер может всё равно применить штатные ограничения."],["LiquidPlace","Установка блоков в жидкости","World","Меняет обращение клиента с жидкостями при установке блока. Не осушает целую область и не меняет распространение жидкости."],["ProjectilePuncher","Отбивание снарядов","Combat","Автоматизирует попытку отбить подходящий летящий снаряд. Не все типы снарядов допускают отражение."],["Scaffold","Настил под ногами","World","Автоматизирует размещение блоков под персонажем при движении. Расходует доступные материалы и зависит от допустимости установки."],["Timer","Таймер игры","Movement","Меняет локальный темп игрового процесса. Не ускоряет тики удалённого сервера и может нарушить синхронизацию."],["Nuker","Массовое ломание блоков","World","Автоматизирует массовую добычу ближайших подходящих блоков. Может разрушить нужные элементы постройки, если область выбрана неудачно."],["Extinguish","Тушение огня","Player","Пытается реагировать на состояние горения. Не даёт постоянной защиты от лавы, огня или всех видов урона."],["BedDefender","Защита кровати","World","Расставляет доступные строительные блоки вокруг своей кровати. Не защищает саму конструкцию от последующих атак."],["BlockIn","Застройка вокруг себя","Combat","Автоматизирует построение укрытия рядом с персонажем. Требует подходящих блоков и свободных мест для размещения."],["Surround","Окружение блоками","Combat","Автоматизирует установку блоков вокруг персонажа. Укрытие зависит от доступных материалов и не гарантирует защиту от взрыва."],["PacketMine","Ломание пакетами","World","Меняет то, как клиент запускает и завершает добычу блока. Сервер по-прежнему может не подтвердить разрушение."],["HoleFiller","Заполнение углублений","Combat","Автоматизирует заполнение подходящих углублений доступными блоками. Уже занятые позиции или недоступные места могут остаться без изменений."],["StrongholdFinder","Поиск крепости","World","Оценивает вероятное расположение крепости по наблюдаемым броскам очей Края. Результат является предположением, а не точными координатами."],["NoInterpolation","Без интерполяции","Render","Показывает обновления позиций с меньшим сглаживанием. Движение может выглядеть резче, но сетевой пинг не уменьшается."],["Fog","Туман","Docs","Управляет границами тумана. Включите «Атмосферу мира» и группу «Туман». Для окраски включите FogColorOverride. Дальность отрисовки и туман окружения имеют отдельные пары границ."],["Shaders","Шейдеры","Docs","Показывает состояние Iris. При доступной интеграции можно разрешить шейдеры и открыть экран «Выбрать шейдерпак». Видимый результат зависит от активного пакета."],["HudEditor","Редактор HUD","Docs","Выберите виджет и переместите его на схеме или задайте X и Y. Нажмите «Сохранить HUD», чтобы записать всю раскладку. Отображение встроенных компонентов темы вынесено в отдельный список."],["Palette","Цветовая тема","Docs","Выберите готовую палитру или настройте основной цвет, панель и акцент. Цвета применяются к интерфейсу клиента."],["Profiles","Профили","Docs","Профиль сохраняет оформление, избранное, масштаб, палитру и HUD. В новом формате также сохраняются привязки Zoom, FreeLook и QuickPerspectiveSwap. Старый профиль может не содержать этих трёх привязок."],["GraphicsPresets","Наборы графики","Docs","Меняет дальность прорисовки, количество частиц и тени сущностей. Перед записью клиент сравнивает текущие значения с прочитанными. Отмена доступна, пока значения совпадают с применённым набором."],["Waypoints","Точки на местности","Docs","Сохраняет текущую позицию с названием, миром и измерением. Видимость и удаление меняются для выбранной точки. Расстояние и направление рассчитываются относительно игрока."],["Keybinds","Горячие клавиши","Docs","Список показывает назначенные кнопки и тип действия. Привязку изменяют в настройках конкретного модуля. У голосового управления Bind переключает модуль, а F8 отвечает за речь."],["MenuMotion","Анимация открытия меню","Docs","При открытии класс wm-opening запускает анимацию, если среда сообщает prefers-reduced-motion: no-preference. В разделе «Оформление» отдельного переключателя движения в №16 нет."]]</script>
-<script src="site.js?v=atlas-1"></script><script src="catalog-build16.js"></script>
-<script src="guide-settings.js?v=build16-1"></script><script src="guide-visuals.js"></script>
-<script>
-'use strict';
-const $=s=>document.querySelector(s), rows=JSON.parse($('#inventory').textContent);
-const names={All:'Все',Tools:'Инструменты',Render:'Визуал',Movement:'Движение',Player:'Игрок',World:'Мир',Fun:'Развлечения',Combat:'Бой',Social:'Общение',Network:'Сеть и диагностика',Docs:'Справочные карточки'};
-const sharedSettings=window.WM_GUIDE_SETTINGS||{};
-const category=$('#category'), paramQ=$('#param-q');
-const ctrlPrevious=$('#previous'), ctrlNext=$('#next');
-const formatLabels={scene:'Иллюстрация эффекта',diagram:'Схема действия',neutral:'Назначение'};
-const norm=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
-const subjects={CustomAmbience:['ambience','Другое время суток и освещение'],Fog:['fog','Дымка смягчает дальние планы'],Zoom:['zoom','Крупнее за счёт изменения угла обзора'],Crosshair:['crosshair','Контур и цвет прицела меняются'],FullBright:['bright','Тёмные области становятся светлее'],Shaders:['shaders','Пример: более мягкий свет и контраст'],Hud:['hud','На экране появляются информационные блоки'],HudEditor:['hud','Виджеты имеют своё положение и фон'],Waypoints:['waypoint','Появляется указатель на сохранённое место'],Particles:['particles','Показан пример дополнительных частиц'],DamageParticles:['particles','Показан условный эффект попадания'],JumpEffect:['particles','Показан условный эффект прыжка'],HitFX:['particles','Показан условный эффект попадания'],Aspect:['aspect','Меняются пропорции кадра'],GraphicsPresets:['graphics','Схематичное изменение дальнего плана'],Palette:['palette','Акцент меню меняется без перекраски мира']};
-let group='All', selected='', returnId='', currentPanel='demo', mode='list', visibleRows=[];const byId=new Map(rows.map(r=>[r[0],r]));
-const node=(tag,t,c)=>{const a=document.createElement(tag);if(t)a.textContent=t;if(c)a.className=c;return a};
-const browsable=$('#list'), search=$('#q'), ranges=[$('#range')];
-const known=()=>{try{return decodeURIComponent(location.hash.slice(1));}catch{return ''}};
-const mobile=window.matchMedia('(max-width:860px)');
-const compact=window.matchMedia('(max-width:860px)');
-const catalog=$('#catalog'), moreCategories=$('#more-categories');
-const cardNav=$('.card-nav'), details=$('#detail'), panelSettings=$('#parameters'), guidePath=$('#game-path'), detailHead=$('.detail-head'), categoryTabs=$('#tabs');
-function arrangeCard(){
- if(compact.matches){details.insertBefore(cardNav,panelSettings);details.insertBefore(guidePath,panelSettings);}
- else{details.insertBefore(cardNav,details.firstElementChild);detailHead.append(guidePath);}
- const order=Object.keys(names);
- if(compact.matches)order.splice(0,order.length,'All','Render','Tools',...order.filter(k=>!['All','Render','Tools'].includes(k)));
- for(const key of order){
-   const b=categoryTabs.querySelector('[data-group="'+key+'"]');
-   if(b){b.firstElementChild.textContent=compact.matches&&key==='Tools'?'Инструменты':names[key];categoryTabs.append(b);}
- }
-}
-compact.addEventListener('change',arrangeCard);
-function toggleCategories(force){
- const expanded=typeof force==='boolean'?force:!catalog.hasAttribute('data-expanded');
- catalog.toggleAttribute('data-expanded',expanded);
- moreCategories.setAttribute('aria-expanded',String(expanded));
- moreCategories.textContent=expanded?'Свернуть разделы':'Все разделы';
-}
-moreCategories.addEventListener('click',()=>toggleCategories());
-
-const routeData={
- Fog:['Атмосфера мира → Туман → Дальность отрисовки','Первое число задаёт начало дистанционного тумана, второе — его дальнюю границу. По умолчанию 12 и 56, допустимый диапазон 0–1024.','CustomAmbience'],
- CustomAmbience:['Визуал → Атмосфера мира','Включи нужную группу: например, «Туман» или «Время». Остальные группы можно оставить без изменений.','Fog'],
- Crosshair:['Визуал → Прицел → Режим','У круга и перекрестия CS2 разные настройки. Толщина линии перекрестия относится к режиму CS2.'],
- Zoom:['Визуал → Приближение → Угол обзора','Чем меньше угол, тем крупнее видны дальние детали. В чистой конфигурации целевой угол 30, диапазон 10–150.'],
- HudEditor:['Редактор HUD → Виджет → Размер','Размер относится к выбранному виджету: например, у счётчика кадров исходный размер 100%, диапазон 75–150%. После изменения сохрани раскладку.'],
- GraphicsPresets:['Настройки графики → Применить набор','Каждый набор меняет одновременно три параметра. «FPS» — название набора, не результат замера.'],
- Shaders:['Шейдеры → Разрешить шейдеры → Пакет','Нужен Iris. Если шейдеры разрешены, но пакет не активен, проверь выбор пакета. Внешний вид зависит от самого пакета.'],
- WinMasikVoice:['Инструменты → Голосовое управление → F8','Модуль выключен по умолчанию. F8 фиксирована, запись команды длится до шести секунд. Работа микрофона ещё не подтверждена на Windows.'],
- Particles:['Визуал → Частицы','Сравнивай один и тот же момент эффекта на контрастном фоне. Иллюстрация ниже условная.']
-};
-const presets=[['FPS','8','Минимум','Выкл.'],['Баланс','12','Уменьшены','Вкл.'],['Картинка','20','Все','Вкл.']];
-function presetTable(){
- const t=node('table','','preset-table'), caption=node('caption','Что меняет каждый набор'), head=node('thead'), tr=node('tr'), body=node('tbody');
- for(const x of ['Набор','Дальность, чанки','Частицы','Тени']){const th=node('th',x);th.scope='col';tr.append(th);}
- head.append(tr);t.append(caption,head,body);
- for(const [name,...values] of presets){const row=node('tr'), th=node('th',name);th.scope='row';row.append(th,...values.map(x=>node('td',x)));body.append(row);}
- return t;
-}
-function voiceSteps(){
- const list=node('ol','','voice-steps');
- for(const [title,copy] of [['1. Удержи F8','В мире с включённым модулем и закрытым меню.'],['2. Скажи команду','Например: «Покажи координаты». Затем отпусти F8.'],['3. Смотри на HUD','Если команда распознана, появятся координаты. Если нет, виджет не изменится.']]){
-  const li=node('li');li.append(node('b',title),node('small',copy));list.append(li);}
- return list;
-}
-function routeDetail(id){
- const p=$('#game-path'), extra=$('#settings-extra'), specific=$('#specific-preview'), info=routeData[id], entry=WM_BUILD.entries[id];
- p.replaceChildren();p.hidden=!info;extra.replaceChildren();extra.hidden=id!=='GraphicsPresets';specific.replaceChildren();specific.hidden=!['GraphicsPresets','WinMasikVoice'].includes(id);
- for(const el of [$('#stage'),$('#compare-controls')])el.hidden=!specific.hidden;
- if(!info){p.hidden=false;p.append(node('strong','Где в игре:'),node('span',entry.menu));}
-  if(info){
-  p.append(node('strong','Где в игре:'),node('span',entry.menu));
-  const tip=node('div',info[1]);p.append(tip);
-  if(info[2]){const a=node('a',info[2]==='Fog'?'Отдельная карточка тумана':'Открыть «Атмосферу мира»','path-link');a.href='#'+info[2];
-   a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();openCard(info[2],{panel:'settings'});});p.append(a);}
- }
- if(entry.type!=='Модуль')p.prepend(node('small',entry.type+' · '));
- if(entry.related?.length){
-   const links=node('div');links.append(document.createTextNode('См. также: '));
-   for(const [index,target] of entry.related.entries()){
-     if(info?.[2]===target)continue;
-     const link=node('a',WM_BUILD.entries[target].ru,'path-link');link.href='#'+target;
-     link.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();openCard(target);});
-     if(links.querySelector('a'))links.append(document.createTextNode(' · '));links.append(link);
-   }
-   if(links.querySelector('a'))p.append(links);
- }
- if(id==='WinMasikVoice')p.append(node('div','F8 записывает речь. Привязка Bind переключает модуль. Нужны Windows x64, фокус игры и микрофон.'));
- if(id==='GraphicsPresets'){extra.append(presetTable());specific.append(presetTable());}
- if(id==='WinMasikVoice')specific.append(voiceSteps());
-}
-function snapshot(){
- return {guide:true,returnId,group,q:search.value,selected,panel:currentPanel,mode,scroll:browsable.scrollTop||0};
-}
-function remember(){history.replaceState(snapshot(),'');}
-function changeFilters({moveFocus=false}={}){
- mode='list';selected='';returnId='';renderList();syncVisibility();history.replaceState(snapshot(),'',location.pathname+location.search);
- if(moveFocus)search.focus({preventScroll:true});
-}
-function syncVisibility(){
- $('#main').dataset.guideView=mode;
- const hasCurrent=!!selected&&(mode==='card'||visibleRows.some(r=>r[0]===selected));
- $('#detail').hidden=!hasCurrent;
- $('#card-empty').hidden=hasCurrent;
- $('#card-empty-title').textContent=visibleRows.length?'Выбери модуль':'Нет совпадений';
- $('#card-empty-copy').textContent=visibleRows.length?'Карточка откроется после выбора. Поиск сам не переключает модуль.':'Очисти запрос или расширь поиск на все разделы.';
-}
-function restore(state){
-  returnId=byId.has(state.returnId)?state.returnId:"";
- group=Object.hasOwn(names,state.group)?state.group:'All';search.value=typeof state.q==='string'?state.q:'';
- selected=byId.has(state.selected)?state.selected:'';mode=state.mode==='card'&&selected?'card':'list';
- renderList();if(selected)show(selected);
- tabPanel(state.panel==='settings'?'settings':'demo',false);
- syncVisibility();browsable.scrollTop=state.scroll||0;
- if(mode==='list'){(browsable.querySelector('[data-id="'+returnId+'"]')||search).focus({preventScroll:true});}
-}
-const counts=Object.fromEntries(Object.keys(names).map(k=>[k,k==='All'?rows.length:rows.filter(r=>r[2]===k).length]));
-$('#inventory-count').textContent=counts.All-counts.Docs+' модулей · '+counts.Docs+' справочных карточек';
-for(const [key,title] of Object.entries(names)){
- const opt=node('option',title+' · '+counts[key]);opt.value=key;category.append(opt);
- const b=node('button','','chip');b.type='button';b.dataset.group=key;b.append(node('span',title),node('small',counts[key]+'',''));b.addEventListener('click',()=>{group=key;changeFilters()});$('#tabs').append(b);
-}
-arrangeCard();
-category.addEventListener('change',()=>{group=category.value;changeFilters()});
-function tabPanel(name,save=true){
- currentPanel=name;
- const comparing=name==='demo';
- $('#comparison').hidden=!comparing;$('#parameters').hidden=comparing;
- $('#view-demo').setAttribute('aria-pressed',String(comparing));
- $('#view-settings').setAttribute('aria-pressed',String(!comparing));if(save)remember();
-}
-$('#view-demo').addEventListener('click',()=>tabPanel('demo'));
-$('#view-settings').addEventListener('click',()=>tabPanel('settings'));
-$('#back-catalog').addEventListener('click',e=>{
- e.preventDefault();remember();mode='list';syncVisibility();
- history.pushState(snapshot(),' ',location.pathname+location.search);
- $('#catalog').scrollIntoView({behavior:'instant',block:'start'});
- const current=browsable.querySelector('[aria-current="true"]');(current||search).focus({preventScroll:true});
-});
-function paramRows(){return sharedSettings[selected]||[];}
-function showParams(){
- const data=paramRows(), terms=norm(paramQ.value).split(/\s+/).filter(Boolean);
- const visible=data.filter(row=>terms.every(t=>norm(row.join(' ')).includes(t)));
- $('#param-find').hidden=data.length<7;
- $('#param-count').textContent=data.length?'Показано '+visible.length+' из '+data.length:
-   (selected==='MenuMotion'?'Отдельных настроек в меню сборки №16 нет.':'Отдельных полей для этой записи нет.');
- const list=$('#param-list');list.replaceChildren();
- if(!visible.length && data.length)list.append(node('p','Ничего не найдено.'));
- const groups=new Map();
- for(const row of visible){const key=row[3]||'Основные';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);}
- for(const [group,fields] of groups){
-   list.append(node('h4',group,'param-group'));
-   const dl=node('dl','','param-list');
-   for(const [label,detail,value] of fields){
-     const card=node('div','','param-item');card.append(node('dt',label));
-     if(detail)card.append(node('dd',detail));
-     if(value)card.append(node('dd','Чистый профиль · '+value,'field-type'));
-     dl.append(card);
-   }
-   list.append(dl);
- }
-}
-paramQ.addEventListener('input',showParams);
-function updateArrows(){
- const i=visibleRows.findIndex(r=>r[0]===selected);
- ctrlPrevious.disabled=i<=0;ctrlNext.disabled=i<0||i>=visibleRows.length-1;
-}
-function adjacent(diff){
- const i=visibleRows.findIndex(r=>r[0]===selected);
- if(!visibleRows[i+diff])return;
- const id=visibleRows[i+diff][0];openCard(id,{panel:currentPanel});
-}
-ctrlPrevious.addEventListener('click',()=>adjacent(-1));ctrlNext.addEventListener('click',()=>adjacent(1));
-function split(v){$('#stage .pre').hidden=Number(v)===0;$('#stage .post').hidden=Number(v)===100;for(const i of ranges)i.value=v;$('#stage').style.setProperty('--cut',v+'%');$('#range').setAttribute('aria-valuetext','До '+v+'%, после '+(100-Number(v))+'%')}
-enableComparisonSurface($('#stage'),split);
-for(const i of ranges)i.addEventListener('input',()=>split(i.value));
-document.querySelectorAll('.ctrl button').forEach(b=>b.addEventListener('click',()=>split(b.dataset.value)));
-function show(id){
- const r=byId.get(id);if(!r)return;selected=id;routeDetail(id);
- $('#group').textContent=names[r[2]];$('#name').textContent=r[1];$('#original').textContent=WM_BUILD.entries[id].id;$('#description').textContent=r[3];
- const [art,hint]=subjects[id]||['diagram','Схема состояний: действие описано в карточке, его результат не имитируется.'];
- for(const shot of [$('#before'),$('#after')]){
-    if(shot.dataset.art==='capture'){shot.removeAttribute('data-art');shot.replaceChildren(node('div','','terrain-view'),node('div','','fx'),node('div','','overlay'));}
- }
- if(window.WM_GUIDE_VISUAL_KIND(r)==='scene' && !['GraphicsPresets','WinMasikVoice'].includes(id)){
-   window.WM_GUIDE_VISUALS(art,r,$('#before'),false);
-   window.WM_GUIDE_VISUALS(art,r,$('#after'),true);
-   split(50);
- }
- const kind=window.WM_GUIDE_VISUAL_KIND?.(r)||(art==='diagram'?'diagram':'scene');
- $('#card-format').textContent='';
-  $('#view-demo').textContent=kind==='scene' && !['WinMasikVoice','GraphicsPresets'].includes(id)?'До и после':'Обзор';
- const visualHint=window.WM_GUIDE_VISUAL_HINT?.(r);
- const override=id==='GraphicsPresets'?'Таблица сравнивает параметры. Она не показывает, насколько вырастет частота кадров.':id==='WinMasikVoice'?'Схема по коду. В Windows-тесте №16 команда не распозналась; функция ещё не принята.':'';
- $('#compare-intro').replaceChildren(node('strong',override?'Как это работает':formatLabels[kind]||'Схема'),node('span',!override&&kind==='scene'?' · не кадр из игры':''));
- $('#caption').textContent=override||(visualHint||(art==='diagram'?hint:hint+'.'));
- presentEvidence(r,kind);
-  paramQ.value='';showParams();
- $('#view-settings').textContent=paramRows().length?'Настройки · '+paramRows().length:'Настройки';
- updateCurrent();updateArrows();
-}
-const sequences={
-  AutoTool:['Выбран блок','Клиент сравнивает доступные инструменты','Подходящий инструмент становится активным'],
-  AutoRespawn:['Появился экран смерти','Клиент выполняет возрождение','Персонаж возвращается в мир'],
-  AutoFish:['Удочка заброшена','Произошла поклёвка','Клиент реагирует действием удочки'],
-  AutoWalk:['Включено движение вперёд','Персонаж продолжает идти','Направление выбирает игрок'],
-  AutoArmor:['Есть несколько предметов брони','Клиент сравнивает доступное','Выбранный предмет надевается'],
-  Sprint:['Игрок движется','Выполнены условия бега','Клиент включает спринт']
-};
-const sceneNotes={
-  Fog:'Следи за дальней грядой над башней. Положение камеры, свет и цвет поверхностей одинаковы. Справа сильнее затухание с расстоянием.',
-  Crosshair:'В центре одного пейзажа белый крест сменяет белое кольцо. Меняется только форма прицела.',
-  Zoom:'Башня занимает больше места в кадре при сужении поля зрения. Камера остаётся на месте. Масштаб рисунка условный.',
-  HudEditor:'Справа появляется виджет координат поверх той же долины. Числа приведены для примера.',
-  Hud:'Справа виден виджет координат. Игра и положение камеры в обоих состояниях одинаковы.'
-};
-const recordings={Zoom:'Угол Zoom — 42°. Камера и положение игрока одинаковы.',Crosshair:'Режим Circle в чистом профиле. Сравните центр кадра.',CustomAmbience:'Включена вся «Атмосфера мира». Видны совокупные изменения погоды и освещения.'};
-function presentEvidence(row,kind){
-  const [id,title]=row;
-  const intro=$('#compare-intro'), box=$('#specific-preview'), caption=$('#caption');
-  if(Object.hasOwn(recordings,id)){
-    for(const [selector,side] of [['#before','before'],['#after','on']]){
-      const shot=$(selector);shot.dataset.art='capture';const img=node('img');img.src=''+id+'-'+side+'.webp';img.alt='';
-      shot.replaceChildren(img);
-    }
-    $('#stage').hidden=false;$('#compare-controls').hidden=false;
-    intro.textContent='Игровые кадры · сборка №15 (архив)';caption.textContent=recordings[id];$('#view-demo').textContent='До и после';split(50);return;
-  }
-  if(id==='GraphicsPresets' || id==='WinMasikVoice'){
-    intro.textContent=id==='GraphicsPresets'?'Таблица параметров · сборка №16':'Схема действия · сборка №16';
-    return;
-  }
-  if(kind==='scene'){
-    if(sceneNotes[id])caption.textContent=sceneNotes[id];
-    return;
-  }
-  for(const el of [$('#stage'),$('#compare-controls')])el.hidden=true;
-  const steps=sequences[id];
-  if(steps){
-    intro.textContent='Схема действия';
-    const seq=node('ol','','voice-steps');
-    for(const [index,text] of steps.entries()){
-      const li=node('li');li.append(node('b',String(index+1)),node('span',text));seq.append(li);
-    }
-    box.hidden=false;box.append(seq);caption.textContent='';
-    return;
-  }
-  const fields=(sharedSettings[id]||[]).filter(r=>r[1]&&!/^(Переключатель|Число|Целое число|Несколько вариантов|Включает группу|Диапазон) «/.test(r[1])).slice(0,2);
-  if(fields.length && kind!=='neutral'){
-    intro.textContent='Как настройки влияют на '+(id==='Profiles'?'профиль':'результат');
-    const dl=node('dl','','readout');
-    for(const [label,detail] of fields)dl.append(node('dt',label),node('dd',detail));
-    box.hidden=false;box.append(dl);
-  }else intro.textContent='';
-  caption.textContent=''; // The module description above is the evidence for text-only entries.
-}
-function updateCurrent(){for(const a of browsable.querySelectorAll('a')){if(a.dataset.id===selected)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}}
-function score(r,q){
- const aliases=[r[1],r[0],WM_BUILD.entries[r[0]].id,...WM_BUILD.entries[r[0]].aliases].map(norm);
- if(aliases.includes(q))return 0;
- if(aliases.some(a=>a.startsWith(q)))return 1;
- if(aliases.some(a=>a.includes(q)))return 2;
- return 3;
-}
-function renderList(){
- const q=norm(search.value),terms=q.split(/\s+/).filter(Boolean);
- const filtered=rows.filter(r=>(group==='All'||group===r[2])&&terms.every(w=>norm([r[0],r[1],r[3],WM_BUILD.entries[r[0]].id,WM_BUILD.entries[r[0]].menu,...WM_BUILD.entries[r[0]].aliases].join(' ')).includes(w))).sort((a,b)=>(q?score(a,q)-score(b,q):0)||a[1].localeCompare(b[1],'ru',{numeric:true}));
- visibleRows=filtered;category.value=group;if(!['All','Render','Tools'].includes(group))toggleCategories(true);
- for(const b of $('#tabs').children)b.setAttribute('aria-pressed',String(b.dataset.group===group));
- $('#count').textContent='Найдено: '+filtered.length;
- const fragment=document.createDocumentFragment();
- for(const r of filtered){const a=node('a');a.href='#'+r[0];a.dataset.id=r[0];a.title=WM_BUILD.entries[r[0]].tip+' ('+WM_BUILD.entries[r[0]].id+')';a.append(node('strong',r[1]),node('small',WM_BUILD.entries[r[0]].type==='Модуль'?WM_BUILD.entries[r[0]].id:WM_BUILD.entries[r[0]].type));fragment.append(a)}
- if(!filtered.length){const empty=node('div','','list-empty'),clear=node('button','Очистить запрос');clear.type='button';clear.addEventListener('click',()=>{search.value='';changeFilters({moveFocus:true})});empty.append(node('p','Ничего не найдено.'),clear);
-  if(group!=='All'){const all=node('button','Искать во всех разделах');all.type='button';all.addEventListener('click',()=>{group='All';changeFilters({moveFocus:true})});empty.append(all);} fragment.append(empty);}
- browsable.replaceChildren(fragment);browsable.scrollTop=0;updateCurrent();updateArrows();
-}
-search.addEventListener('input',()=>changeFilters());
-search.addEventListener('keydown',e=>{if(e.key==='Enter'&&visibleRows.length){e.preventDefault();openCard(visibleRows[0][0]);}});
-function openCard(id,{panel='demo',reset=false}={}){
- if(!byId.has(id))return;if(mode==='list')returnId=id;remember();const oldScroll=browsable.scrollTop;
- if(reset){group='All';search.value='';renderList();}
- show(id);mode='card';tabPanel(panel,false);syncVisibility();
- if(!reset)browsable.scrollTop=oldScroll;
- history.pushState(snapshot(),'','#'+id);
- $('#detail').focus({preventScroll:true});
- if(mobile.matches)$('#detail').scrollIntoView({behavior:'instant',block:'start'});
-}
-for(const parent of [browsable,$('.featured')])parent.addEventListener('click',e=>{
- const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
- const id=a.hash.slice(1);if(!byId.has(id))return;e.preventDefault();openCard(id,{reset:parent!==browsable});
-});
-browsable.addEventListener('scroll',()=>remember(),{passive:true});
-window.addEventListener('popstate',e=>{
- if(e.state?.guide){restore(e.state);return;}
- const id=known();if(byId.has(id)){show(id);mode='card';tabPanel('demo',false);}else mode='list';
- syncVisibility();remember();
-});
-const initial=known();
-if(history.state?.guide){restore(history.state);}
-else {renderList();if(byId.has(initial))show(initial);mode=byId.has(initial)?'card':'list';tabPanel('demo',false);syncVisibility();remember();}
-</script>
-</body></html>
+<main id="main" class="field-wrap">
+  <section class="fg-hero" aria-labelledby="guide-title">
+    <p class="fg-kicker">Полевой интерфейс / Справочник</p>
+    <h1 id="guide-title">Справочник</h1>
+    <p>Найди нужную функцию, сверь её с выбранной версией и посмотри настройки.</p>
+  </section>
+  <section id="fg-catalog" aria-label="Каталог модулей">
+    <form id="search" class="fg-filters" role="search" aria-label="Поиск модулей">
+      <div class="fg-search">
+        <label for="q">Поиск по модулям и настройкам</label>
+        <input id="q" name="q" type="search" placeholder="Туман, Crosshair, HUD…" autocomplete="off" maxlength="160" aria-controls="fg-results">
+      </div>
+      <div class="fg-filter-pair">
+        <div><label for="version">Версия</label><select id="version" name="version" aria-controls="fg-results"><option value="">Все версии</option></select></div>
+        <div><label for="category">Категория</label><select id="category" name="category" aria-controls="fg-results"><option value="">Все категории</option></select></div>
+      </div>
+      <button id="fg-clear" class="fg-button fg-clear" type="button" hidden>Сбросить фильтры</button>
+    </form>
+    <p id="fg-status" class="fg-status" role="status" aria-live="polite">Загружаем справочник…</p>
+    <p id="fg-coverage" class="fg-coverage" hidden></p>
+    <ul class="fg-results" id="fg-results" aria-label="Результаты поиска"></ul>
+    <div id="fg-empty" class="fg-empty" hidden></div>
+    <button id="fg-more" class="fg-button" type="button" hidden>Показать ещё</button>
+    <noscript><p>Для поиска и просмотра карточек нужен JavaScript. <a href="install.html">К инструкции по установке</a>.</p></noscript>
+  </section>
+  <section id="fg-detail" aria-label="Карточка модуля" hidden></section>
+</main>
+<footer class="field-footer"><div class="field-wrap"><span>WinMasikDLC · Minecraft Java 1.21.11</span><a href="legal.html">Лицензии и сведения</a><button type="button" class="field-winter" data-winter-toggle aria-pressed="false" hidden>Зимнее оформление</button></div></footer>
+</body>
+</html>

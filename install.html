@@ -1,33 +1,48 @@
 <!doctype html>
 <html lang="ru"><head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="WinMasikDLC: интерфейс, игровой HUD, графика и локальные голосовые команды для Minecraft Java 1.21.11.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#090d12"><meta name="description" content="Отдельные требования и шаги установки для каждой версии WinMasikDLC.">
 <title>Установка · WinMasikDLC</title>
-<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css"><script defer src="site.js?v=atlas-1"></script>
-<link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="review-theme.css"></head>
-<body><a class="skip" href="#main">К содержанию</a>
-<header class="wrap top top-with-login">
-<a class="brand" href="index.html" aria-label="WinMasikDLC, главная"><img class="crest" src="mark.svg" alt="" width="42" height="42"><img class="wordmark" src="wordmark.svg" alt="" width="155" height="20"></a>
-<nav class="site-nav" aria-label="Разделы сайта">
-  <a href="interface.html">Интерфейс</a>
-  <a href="guide.html">Справка</a>
-  <a href="voice.html">Голос</a>
-  <a href="install.html" aria-current="page">Установка</a>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="field.css"><script defer src="field.js"></script>
+</head><body class="field-site" data-page="install">
+<a class="field-skip" href="#main">К содержанию</a>
+<header class="field-header">
+<div class="field-wrap field-header-grid">
+<a class="field-brand" href="index.html"><img src="mark.svg" alt="" width="34" height="34"><span>WinMasik<span>DLC</span></span></a>
+<nav aria-label="Основное меню" class="field-nav">
+<a href="index.html" data-nav="home">Главная</a>
+<a href="versions.html" data-nav="versions">Версии</a>
+<a href="guide.html" data-nav="guide">Справка</a>
+<a href="interface.html" data-nav="interface">Интерфейс</a>
+<a href="install.html" data-nav="install" aria-current="page">Установка</a>
 </nav>
-<a class="owner-entry" href="https://download.winmasik.ru/" rel="noreferrer" aria-label="Вход владельца">Вход владельца</a>
+<a class="field-owner" href="https://download.winmasik.ru/" rel="noreferrer">Вход владельца</a>
+</div>
 </header>
-<main id="main" class="wrap install-sheet">
-<section id="install"><div class="section-head"><p class="eyebrow">Windows x64 · сборка №16</p><h1>Чистая установка на Windows</h1><p>Создай отдельный игровой профиль. Так у тестовой сборки будут свои моды, настройки и миры.</p></div><div class="install-columns"><ol class="steps"><li><b>Подготовь игру</b><span>В лаунчере выбери Minecraft Java Edition 1.21.11 и среду Java 21 x64. Один раз открой чистую игру и выйди.</span></li>
-<li><b>Создай профиль Fabric</b><span>В <a href="https://fabricmc.net/use/installer/">установщике Fabric</a> выбери клиент, Minecraft 1.21.11 и Loader 0.18.4 — версию разработки №16. В лаунчере назначь этой установке отдельную папку игры.</span></li>
-<li><b>Положи JAR в папку mods</b><span>Используй файл сборки №16, полученный у владельца. Создай <code>mods</code> в папке нового профиля и положи туда один JAR мода. Отдельные копии Fabric API и Fabric Language Kotlin для этой сборки не нужны.</span></li>
-<li><b>Открой одиночный мир</b><span>Запусти созданный профиль Fabric. Проверь меню, включи один виджет, вернись в мир. Голос и шейдеры проверяй отдельно после обычного запуска.</span></li></ol>
-<aside class="bundle"><h2>Состав сборки №16</h2><dl><dt>Внутри JAR</dt><dd>Fabric API 0.140.0+1.21.11, Fabric Language Kotlin 1.13.9+kotlin.2.3.10, комплект JCEF для Windows x64, Vosk и русская модель.</dd><dt>Среда запуска</dt><dd>Minecraft Java 1.21.11, Java 21 x64, Fabric Loader. Минимум в манифесте Loader — 0.16.14.</dd><dt>Для шейдеров</dt><dd>Iris, совместимый Sodium и выбранный шейдерпак устанавливаются отдельно. <a href="guide.html#Shaders">Настройки шейдеров →</a></dd></dl><p>Комплектацию сверили по коду и проверкам сборки. Запуск на чистой Windows ещё предстоит подтвердить.</p></aside></div>
-<div class="faq" id="trouble"><h2 id="faq-title">Если что-то не получается</h2>
-<details><summary>Лаунчер сообщает о несовместимых модах</summary><p>Проверь каталог выбранного профиля, Minecraft 1.21.11 и версию Loader. В тестовой папке оставь JAR №16. Лишние копии Fabric API и Kotlin перемести в резервную папку за пределами mods.</p></details>
-<details><summary>Игра закрылась до появления меню</summary><p>Сначала запусти тот же чистый профиль Fabric без мода. Затем повтори с №16 и сохрани свежий <code>logs/latest.log</code> и отчёт из <code>crash-reports</code>, если он появился. При передаче лога убери персональные данные.</p></details>
-<details id="voice-check"><summary>F8 не реагирует или команда не распознана</summary><p>Проверь выбранный микрофон и доступ настольных приложений к нему в Windows. В мире открой «Инструменты» и включи голосовой модуль. Закрой чат и меню, удерживай F8 до подсказки «Говорите». Скажи «Покажи координаты» и отпусти F8. В Windows-тесте №16 распознавание ещё не прошло. <a href="voice.html">Доступные фразы →</a></p></details>
-<details><summary>В списке нет шейдерпака</summary><p>Проверь совместимость Iris и Sodium с этой версией Minecraft. Помести пакет в <code>shaderpacks</code> именно тестового профиля и выбери его в меню шейдеров.</p></details>
-<details><summary>Где получить сборку?</summary><p>Закрытая выдача доступна владельцу через <a href="https://download.winmasik.ru/" rel="noreferrer">форму входа</a>. Демонстрации и справочник открыты всем.</p></details></div></section></main>
-<footer class="wrap footer"><a class="brand" href="index.html" aria-label="WinMasikDLC, главная"><img class="crest" src="mark.svg" width="32" height="32" alt=""><img class="wordmark" src="wordmark.svg" width="132" height="17" alt=""></a><span>Minecraft Java 1.21.11 · Fabric · сборка №16</span></footer>
+<main id="main" class="field-wrap"><div class="field-intro"><p class="field-kicker">02 / Первый запуск</p><h1>Установка на Windows</h1><p class="field-lead">Используй отдельный игровой профиль. Так можно проверить выбранную сборку, не меняя основной набор модов.</p></div><nav class="field-version-select" aria-label="Выбор версии для установки"><a href="install.html?version=full#full" data-install-link="full">Расширенный интерфейс</a><a href="install.html?version=native#native" data-install-link="native">Компактный интерфейс</a><a href="install.html?version=visual#visual" data-install-link="visual">Визуальная версия</a></nav><div class="field-install" id="install"><section class="field-install-panel" id="full" data-install-version="full" aria-labelledby="install-full">
+<div class="field-section-head"><p class="field-kicker">01 / Сборка №19</p><h2 id="install-full">Расширенный интерфейс</h2></div>
+<dl class="field-requirements"><div><dt>Minecraft Java Edition</dt><dd>1.21.11</dd></div><div><dt>Java</dt><dd>21 · x64</dd></div><div><dt>Fabric Loader</dt><dd>от 0.16.14</dd></div></dl>
+<ol class="field-steps"><li><div><h3>Создай отдельный профиль</h3><p>В <a href="https://fabricmc.net/use/installer/">установщике Fabric</a> выбери Minecraft 1.21.11 и Loader 0.16.14 или новее. В настройках профиля укажи отдельную папку игры.</p></div></li>
+<li><div><h3>Добавь файлы в папку <code>mods</code></h3><p>Положи JAR выбранной сборки в <code>mods</code> внутри папки профиля. Fabric API и Fabric Language Kotlin уже в JAR этой сборки. Не добавляй их повторно в чистый тестовый профиль.</p></div></li>
+<li><div><h3>Проверь первый запуск</h3><p>Запусти профиль Fabric, открой одиночный мир и проверь одну настройку. Добавляй остальные моды по одному, чтобы проще было найти конфликт.</p></div></li></ol>
+<a class="field-textlink" href="guide.html?version=full">Справочник для этой версии <span aria-hidden="true">→</span></a></section><section class="field-install-panel" id="native" data-install-version="native" aria-labelledby="install-native">
+<div class="field-section-head"><p class="field-kicker">02 / Сборка №03</p><h2 id="install-native">Компактный интерфейс</h2></div>
+<dl class="field-requirements"><div><dt>Minecraft Java Edition</dt><dd>1.21.11</dd></div><div><dt>Java</dt><dd>21 · x64</dd></div><div><dt>Fabric Loader</dt><dd>от 0.16.14</dd></div></dl>
+<ol class="field-steps"><li><div><h3>Создай отдельный профиль</h3><p>В <a href="https://fabricmc.net/use/installer/">установщике Fabric</a> выбери Minecraft 1.21.11 и Loader 0.16.14 или новее. В настройках профиля укажи отдельную папку игры.</p></div></li>
+<li><div><h3>Добавь файлы в папку <code>mods</code></h3><p>Положи JAR выбранной сборки в <code>mods</code> внутри папки профиля. Fabric API и Fabric Language Kotlin уже в JAR этой сборки. Не добавляй их повторно в чистый тестовый профиль.</p></div></li>
+<li><div><h3>Проверь первый запуск</h3><p>Запусти профиль Fabric, открой одиночный мир и проверь одну настройку. Добавляй остальные моды по одному, чтобы проще было найти конфликт.</p></div></li></ol>
+<a class="field-textlink" href="guide.html?version=native">Справочник для этой версии <span aria-hidden="true">→</span></a></section><section class="field-install-panel" id="visual" data-install-version="visual" aria-labelledby="install-visual">
+<div class="field-section-head"><p class="field-kicker">03 / Сборка №01</p><h2 id="install-visual">Визуальная версия</h2></div>
+<dl class="field-requirements"><div><dt>Minecraft Java Edition</dt><dd>1.21.11</dd></div><div><dt>Java</dt><dd>21 · x64</dd></div><div><dt>Fabric Loader</dt><dd>от 0.19.5</dd></div></dl>
+<ol class="field-steps"><li><div><h3>Создай отдельный профиль</h3><p>В <a href="https://fabricmc.net/use/installer/">установщике Fabric</a> выбери Minecraft 1.21.11 и Loader 0.19.5 или новее. В настройках профиля укажи отдельную папку игры.</p></div></li>
+<li><div><h3>Добавь файлы в папку <code>mods</code></h3><p>Положи JAR выбранной сборки в <code>mods</code> внутри папки профиля. В папку <code>mods</code> также положи <a href="https://modrinth.com/mod/fabric-api/versions?g=1.21.11">Fabric API для Minecraft 1.21.11</a>.</p></div></li>
+<li><div><h3>Проверь первый запуск</h3><p>Запусти профиль Fabric, открой одиночный мир и проверь одну настройку. Добавляй остальные моды по одному, чтобы проще было найти конфликт.</p></div></li></ol>
+<a class="field-textlink" href="guide.html?version=visual">Справочник для этой версии <span aria-hidden="true">→</span></a></section></div><section class="field-section" id="trouble" aria-labelledby="trouble-title"><div class="field-section-head"><h2 id="trouble-title">Если игра не запускается</h2></div>
+<details class="field-details"><summary>Ошибка совместимости</summary><p>Проверь версию игры, Java и загрузчика. Удали из тестовой копии только дубликаты JAR и повтори запуск с одним набором файлов.</p></details>
+<details class="field-details"><summary>Игра закрылась до появления меню</summary><p>Запусти тот же профиль без WinMasikDLC. Если он открылся, повтори со сборкой и сохрани свежий <code>logs/latest.log</code> и отчёт из <code>crash-reports</code>, если он появился.</p></details>
+<details class="field-details" id="voice-check"><summary>F8 не реагирует или команда не распознана</summary><p>Голос есть в расширенной и компактной версиях. Проверь доступ настольных приложений к микрофону в Windows, включи голосовой модуль в игре и дождись подсказки «Говорите». <a href="voice.html">Что сказать для проверки</a>.</p></details>
+<details class="field-details"><summary>Где получить сборку?</summary><p>Владелец получает файл через <a href="https://download.winmasik.ru/" rel="noreferrer">закрытый вход</a>. Инструкция не открывает доступ к файлам.</p></details></section></main>
+<footer class="field-footer"><div class="field-wrap"><span>WinMasikDLC · Minecraft Java 1.21.11</span><a href="legal.html">Лицензии и сведения</a><button type="button" class="field-winter" data-winter-toggle aria-pressed="false" hidden>Зимнее оформление</button></div></footer>
 </body></html>

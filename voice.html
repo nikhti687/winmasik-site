@@ -1,29 +1,33 @@
 <!doctype html>
 <html lang="ru"><head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="WinMasikDLC: интерфейс, игровой HUD, графика и локальные голосовые команды для Minecraft Java 1.21.11.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#090d12"><meta name="description" content="Как проверить русские голосовые команды, не передавая звук на сайт.">
 <title>Голосовое управление · WinMasikDLC</title>
-<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css"><script defer src="site.js?v=atlas-1"></script>
-<link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="review-theme.css"></head>
-<body><a class="skip" href="#main">К содержанию</a>
-<header class="wrap top top-with-login">
-<a class="brand" href="index.html" aria-label="WinMasikDLC, главная"><img class="crest" src="mark.svg" alt="" width="42" height="42"><img class="wordmark" src="wordmark.svg" alt="" width="155" height="20"></a>
-<nav class="site-nav" aria-label="Разделы сайта">
-  <a href="interface.html">Интерфейс</a>
-  <a href="guide.html">Справка</a>
-  <a href="voice.html" aria-current="page">Голос</a>
-  <a href="install.html">Установка</a>
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="review-theme.css"><script defer src="site.js"></script>
+<link rel="stylesheet" href="field.css"><script defer src="field.js"></script>
+</head><body class="field-site" data-page="voice">
+<a class="field-skip" href="#main">К содержанию</a>
+<header class="field-header">
+<div class="field-wrap field-header-grid">
+<a class="field-brand" href="index.html"><img src="mark.svg" alt="" width="34" height="34"><span>WinMasik<span>DLC</span></span></a>
+<nav aria-label="Основное меню" class="field-nav">
+<a href="index.html" data-nav="home">Главная</a>
+<a href="versions.html" data-nav="versions">Версии</a>
+<a href="guide.html" data-nav="guide">Справка</a>
+<a href="interface.html" data-nav="interface">Интерфейс</a>
+<a href="install.html" data-nav="install">Установка</a>
 </nav>
-<a class="owner-entry" href="https://download.winmasik.ru/" rel="noreferrer" aria-label="Вход владельца">Вход владельца</a>
+<a class="field-owner" href="https://download.winmasik.ru/" rel="noreferrer">Вход владельца</a>
+</div>
 </header>
-<main id="main"><a class="wrap back-link" href="index.html">На главную</a><section class="wrap section voice page-first voice-page" id="voice">
-<div class="voice-instructions"><div class="section-head"><p class="eyebrow">Офлайн · Windows x64</p><h1>Голосовое управление</h1><p>Управляй меню и виджетами короткими русскими фразами. Клиент использует локальную модель Vosk. В тесте сборки №16 команда не распозналась; функция ещё не принята на Windows.</p></div><ol class="steps voice-sequence" aria-label="Схема действия"><li><b>Включи модуль</b><span>Открой мир и включи «Голосовое управление» в «Инструментах». Верни фокус в игру и закрой чат.</span></li><li><b>Удерживай F8</b><span>Дождись подсказки «Говорите», произнеси одну фразу и отпусти F8. Для команды доступно до шести секунд.</span></li><li><b>Проверь результат</b><span>Для изменения HUD закрой игровое меню. Неизвестную фразу клиент пропускает.</span></li></ol>
+<main id="main" class="field-wrap"><section class="field-voice voice-page" id="voice">
+<div class="voice-instructions"><div class="field-intro"><p class="field-kicker">Офлайн · Windows x64</p><h1>Голосовое управление</h1><p class="field-lead">Открывай меню и показывай виджеты короткими русскими фразами. Распознавание работает на компьютере, а не на сайте.</p><p class="field-meta-voice">Функция есть в расширенной и компактной версиях; в визуальной её нет. Проверка новых сборок с микрофоном на Windows ещё не завершена.</p></div><ol class="steps voice-sequence" aria-label="Схема действия"><li><b>Включи модуль</b><span>Открой мир и включи «Голосовое управление» в «Инструментах». Верни фокус в игру и закрой чат.</span></li><li><b>Удерживай F8</b><span>Дождись подсказки «Говорите», произнеси одну фразу и отпусти F8. Для команды доступно до шести секунд.</span></li><li><b>Проверь результат</b><span>Для изменения HUD закрой игровое меню. Неизвестную фразу клиент пропускает.</span></li></ol>
 </div><div class="voice-demo" aria-label="Имитация голосовых команд">
-<p class="eyebrow"><span aria-hidden="true"></span>Схема действия · без микрофона</p><p class="voice-result" id="voice-result" role="status">Выбери реплику. Её результат появится в макете.</p>
+<p class="field-kicker"><span aria-hidden="true"></span>Схема действия · без микрофона</p><p class="voice-result" id="voice-result" role="status">Выбери реплику. Её результат появится в макете.</p>
 <div class="speech-preview" aria-hidden="true"><div class="speech-view" id="speech-view">Игра</div><div class="hud-card voice-coords" id="voice-coords" hidden><span>⌖ КООРДИНАТЫ</span><strong><i>X</i> 128 <i>Y</i> 64 <i>Z</i> −96</strong></div></div><div class="controls"><button type="button" data-speech="open">«Открой меню»</button><button type="button" data-speech="coords">«Покажи координаты»</button><button type="button" data-speech="unknown">«Неизвестная команда»</button></div>
 </div>
 </section>
-<section class="wrap phrases"><h2>Какие слова понимает клиент</h2><dl class="lexicon"><div><dt>Меню</dt><dd>«Открой меню», «покажи меню», «закрой меню», «вернись в игру».</dd></div><div><dt>Разделы</dt><dd>«Покажи модули», «покажи графику» или «покажи визуал», «покажи горячие клавиши» или «покажи привязки», «покажи точки на местности», «покажи профили», «покажи оформление». Для HUD — «открой редактор интерфейса» или «открой редактор худ».</dd></div><div><dt>Модули</dt><dd>«Включи» или «выключи», затем «прицел», «яркость», «частицы», «атмосферу мира», «интерфейс в игре» или «худ».</dd></div><div><dt>Виджеты</dt><dd>«Покажи», «скрой», «включи» или «выключи», затем «координаты», «частоту кадров», «индикатор привязок», «индикатор брони», «индикатор эффектов» или «индикатор нажатий».</dd></div><div><dt>Подсказка и остановка</dt><dd>«Помощь», «голосовые команды», «отключи голосовое управление».</dd></div></dl><a class="button secondary" href="install.html#voice-check">Проверить микрофон в Windows →</a></section></main>
-<footer class="wrap footer"><a class="brand" href="index.html" aria-label="WinMasikDLC, главная"><img class="crest" src="mark.svg" width="32" height="32" alt=""><img class="wordmark" src="wordmark.svg" width="132" height="17" alt=""></a><span>Minecraft Java 1.21.11 · Fabric · сборка №16</span></footer>
+<section class="field-section phrases"><h2>Примеры команд</h2><dl class="lexicon"><div><dt>Меню</dt><dd>«Открой меню», «покажи меню», «закрой меню», «вернись в игру».</dd></div><div><dt>Разделы</dt><dd>«Покажи модули», «покажи графику» или «покажи визуал», «покажи горячие клавиши» или «покажи привязки», «покажи точки на местности», «покажи профили», «покажи оформление». Для HUD — «открой редактор интерфейса» или «открой редактор худ».</dd></div><div><dt>Модули</dt><dd>«Включи» или «выключи», затем «прицел», «яркость», «частицы», «атмосферу мира», «интерфейс в игре» или «худ».</dd></div><div><dt>Виджеты</dt><dd>«Покажи», «скрой», «включи» или «выключи», затем «координаты», «частоту кадров», «индикатор привязок», «индикатор брони», «индикатор эффектов» или «индикатор нажатий».</dd></div><div><dt>Подсказка и остановка</dt><dd>«Помощь», «голосовые команды», «отключи голосовое управление».</dd></div></dl><a class="field-btn field-secondary" href="install.html#voice-check">Проверить микрофон в Windows →</a></section></main>
+<footer class="field-footer"><div class="field-wrap"><span>WinMasikDLC · Minecraft Java 1.21.11</span><a href="legal.html">Лицензии и сведения</a><button type="button" class="field-winter" data-winter-toggle aria-pressed="false" hidden>Зимнее оформление</button></div></footer>
 </body></html>
