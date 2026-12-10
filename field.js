@@ -35,7 +35,5 @@
     // Keep contextual links from the installation page on the selected version.
     const guideNav = items.find(item => item.dataset.nav === 'guide');
     if (guideNav) guideNav.href = 'guide.html?version=' + preferred;
-    const hint = document.getElementById('voice-check');
-    if (hint && location.hash === '#voice-check') hint.open = true;
   }
 })();

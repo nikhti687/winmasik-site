@@ -35,22 +35,6 @@ if (demo) {
     document.getElementById('hud-status').textContent = 'В макете: ' + number + ' из 6 виджетов.';
   });
 }
-for (const button of document.querySelectorAll('button[data-speech]')) button.addEventListener('click', () => {
-  const box = document.getElementById('voice-result');
-  switch(button.dataset.speech) {
-    case 'open':
-      document.getElementById('speech-view').textContent = 'Меню WinMasik';
-      box.textContent = 'В макете открыто меню WinMasik.';
-      break;
-    case 'coords':
-      document.getElementById('voice-coords').hidden = false;
-      box.textContent = 'Координаты показаны на игровом макете.';
-      break;
-    default:
-      box.textContent = 'Команда не распознана. Настройки не изменились.';
-  }
-});
-
 /* Only horizontal gestures move the divider. Native vertical scrolling stays available. */
 function enableComparisonSurface(surface, setValue) {
   let start;
@@ -92,8 +76,4 @@ if (heroRange) {
   for (const button of document.querySelectorAll('[data-cut]')) button.addEventListener('click', () => cut(button.dataset.cut));
   enableComparisonSurface(view,cut);
   cut(50);
-}
-if (location.hash === '#voice-check') {
-  const trouble = document.querySelector('details#voice-check');
-  if (trouble) trouble.open = true;
 }

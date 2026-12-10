@@ -95,14 +95,14 @@
 :root[data-winter] .field-header{border-top:2px solid #aebfe2}
 :root[data-winter] :is(.field-kicker,.field-coord){color:#bfd1ff}
 .field-interface .workbench{margin-bottom:20px}
-.field-interface :is(.demo,.game-frame),.field-voice .voice-demo,.field-site[data-page=voice] .lexicon{background:var(--field-surface);border-color:var(--field-line)}
-.field-interface :is(.controls button,.demo-nav button),.field-voice .controls button{min-height:44px}
-.field-voice{display:grid;gap:20px;margin-bottom:32px}
-.field-voice .voice-demo{align-self:center;margin:0}
-.field-voice .voice-instructions{min-width:0}
-.field-voice .voice-sequence{margin-top:0;}
-.field-meta-voice{color:var(--field-muted);margin-bottom:0}
-.field-site[data-page=voice] .phrases h2{margin-bottom:16px}
-@media(min-width:910px){.field-voice{grid-template-columns:1.1fr 1fr;gap:30px}}
+.field-interface :is(.demo,.game-frame){background:var(--field-surface);border-color:var(--field-line)}
+.field-interface :is(.controls button,.demo-nav button){min-height:44px}
+
+
+
+
+
+
+
 @media(prefers-reduced-motion:reduce){.field-site *, .field-site *::before,.field-site *::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
 @media(max-width:649px){.field-nav{display:flex;flex-wrap:wrap}.field-nav a{flex:1 0 30%;min-width:0}}

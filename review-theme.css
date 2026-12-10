@@ -14,7 +14,7 @@ main .eyebrow,.owner-content .eyebrow{color:var(--jade)}
 .button.primary,.owner-action{background:var(--gold);color:var(--base);border-color:var(--gold)}
 .button.secondary,.top-with-login .owner-entry{background:var(--raised);border-color:var(--line);color:var(--ink)}
 :where(a,button,input,summary):focus-visible{outline:2px solid var(--jade);outline-offset:3px}
-.card,.bundle,.demo,.voice-demo,.owner-card,.install-columns .steps,.guide-article-controls button{border-color:var(--line)}
+.card,.bundle,.demo,.owner-card,.install-columns .steps,.guide-article-controls button{border-color:var(--line)}
 .owner-content{padding:clamp(34px,7vw,100px) 0}
 .owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,68px);align-items:start}
 .owner-content h1{font-size:clamp(2.7rem,6vw,5.6rem);margin:.35em 0}

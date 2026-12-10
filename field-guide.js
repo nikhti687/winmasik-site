@@ -24,7 +24,6 @@
   const key = input => String(input ?? '').toLowerCase();
   const customAliases = {
     crosshair: ['перекрестие', 'перекрестье', 'прицел', 'cross hair'],
-    winmasikvoice: ['голос', 'голосовое управление', 'микрофон', 'voice', 'speech'],
     customambience: ['туман', 'fog', 'атмосфера', 'освещение'],
     zoom: ['зум', 'увеличение', 'приближение'],
     hud: ['худ', 'виджеты', 'индикаторы', 'оверлей'],
