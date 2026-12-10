@@ -6,6 +6,7 @@
 <title>Настрой мир и интерфейс · WinMasik</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="field.css"><script defer src="field.js"></script>
+<link rel="stylesheet" href="hero-workbench.css"><script defer src="hero-workbench.js"></script>
 </head><body class="field-site" data-page="home">
 <a class="field-skip" href="#main">К содержанию</a>
 <header class="field-header">
@@ -25,10 +26,122 @@
 <div class="field-hero-copy"><p class="field-kicker">Полевой интерфейс / Minecraft Java 1.21.11</p><h1 id="home-title">Настрой мир.<br><em>Собери интерфейс.</em></h1>
 <p class="field-lead">Измени атмосферу, прицел и виджеты в Minecraft. Посмотри, чем отличаются три версии, и найди нужную настройку без установки.</p>
 <div class="field-actions"><a class="field-btn" href="versions.html">Выбрать версию</a><a class="field-btn field-secondary" href="guide.html#search">Найти модуль</a></div>
-</div><figure class="field-view"><img src="atlas-valley.webp" width="760" height="470" alt="Река в долине между блочными скалами"><figcaption><span>01 / Вид из долины</span><span>Иллюстрация</span></figcaption></figure>
+</div>
+<figure class="wm-workbench" data-workbench data-edition="full" aria-labelledby="wm-workbench-title">
+  <div class="wm-workbench-head">
+    <strong id="wm-workbench-title">Визуальный стенд</strong>
+    <span><i aria-hidden="true"></i> Три версии</span>
+  </div>
+  <div class="wm-workbench-stage" aria-hidden="true">
+    <svg viewBox="0 0 640 378" width="640" height="378" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <defs>
+        <pattern id="wm-stage-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7186af" stroke-opacity=".15"/></pattern>
+        <radialGradient id="wm-stage-halo" cx=".62" cy=".35" r=".7"><stop stop-color="var(--wm-halo)" stop-opacity=".85"/><stop offset="1" stop-color="var(--wm-sky)" stop-opacity="0"/></radialGradient>
+        <linearGradient id="wm-stage-water" x2="0" y2="1"><stop stop-color="var(--wm-water-hi)"/><stop offset="1" stop-color="var(--wm-water)"/></linearGradient>
+        <linearGradient id="wm-stage-plate" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#324762"/><stop offset="1" stop-color="#142233"/></linearGradient>
+        <g id="wm-stage-tree">
+          <path d="M-4-9H4v15l-4 3-4-3Z" fill="#806457"/>
+          <path d="M0-51 14-30 9-27 21-10 0 1-21-10-9-27-14-30Z" fill="var(--wm-tree)"/>
+          <path d="M0-51 14-30 9-27 21-10 0 1V-17l10-6-10-5Z" fill="var(--wm-tree-side)"/>
+          <path d="M0-51 9-38l-9 5-9-5Z" fill="var(--wm-tree-tip)"/>
+        </g>
+      </defs>
+      <rect width="640" height="378" fill="var(--wm-sky)"/>
+      <rect width="640" height="378" fill="url(#wm-stage-grid)"/>
+      <rect width="640" height="378" fill="url(#wm-stage-halo)"/>
+      <path d="M72 285 316 369 567 257 325 177Z M91 272l245 83 M315 194l237 82 M127 313l260-111 M204 339l255-108 M281 361l254-109" fill="none" stroke="#7ea7cf" stroke-opacity=".16"/>
+      <circle cx="466" cy="82" r="44" fill="var(--wm-orb-glow)" opacity=".34"/>
+      <circle cx="466" cy="82" r="29" fill="var(--wm-orb)"/>
+      <path d="M414 115h65m14 0h19 M154 87h57m17 0h11 M488 137h71" stroke="var(--wm-cloud)" stroke-width="2" stroke-linecap="round" opacity=".58"/>
+      <path d="M159 285 334 351 539 261 358 195Z" fill="#030911" opacity=".65"/>
+      <path d="M149 261 334 326 526 245v34l-192 79-185-65Z" fill="url(#wm-stage-plate)"/>
+      <path d="M334 326 526 245v34l-192 79Z" fill="#111d31"/>
+      <path d="M153 286 334 351 522 274 M355 344l35-15 M412 320l72-30" fill="none" stroke="#839cc4" stroke-opacity=".46"/>
+      <path d="m149 261 159-78 219 62-193 81Z" fill="var(--wm-rock)"/>
+      <path d="m161 257 151-65 198 52-179 74Z" fill="var(--wm-ground)"/>
+      <path d="m170 247 83-35 42 17-83 36Z M384 239l61-24 55 18-61 25Z M221 285l42-19 57 19-40 20Z M386 300l33-14 40-17-48-15-78 32Z" fill="var(--wm-light-grass)" opacity=".61"/>
+      <path d="m313 201-42 17 58 20-40 17 68 23-25 11 49 17 17-8-43-13 25-11-67-23 42-19-58-18 25-11Z" fill="url(#wm-stage-water)"/>
+      <path d="m380 306 18-8v22l-18 7Z" fill="var(--wm-water-hi)" opacity=".86"/>
+      <path d="M340 237l24 8m-38 16 24 8m-14-27 15 5m26 45 12 4" stroke="#e0f4ff" stroke-width="1.7" stroke-opacity=".48" stroke-linecap="round"/>
+      <path d="m218 230 77-33v25l-77 31Z" fill="var(--wm-rock-side)"/>
+      <path d="m218 230-38-15v25l38 13Z" fill="var(--wm-rock)"/>
+      <path d="m180 215 78-31 37 13-77 33Z" fill="var(--wm-grass)"/>
+      <path d="m222 208-30-13 51-21 34 11v17l-54 21Z" fill="var(--wm-rock-side)"/>
+      <path d="m192 195 31 13v15l-31-12Z" fill="var(--wm-rock)"/>
+      <path d="m192 195 51-21 34 11-54 23Z" fill="var(--wm-light-grass)"/>
+      <path d="m404 234 76-31v20l-76 31Z" fill="var(--wm-rock-side)"/>
+      <path d="m404 234-55-18v21l55 17Z" fill="var(--wm-rock)"/>
+      <path d="m349 216 75-31 56 18-76 31Z" fill="var(--wm-grass)"/>
+      <path d="m414 195-30-11 38-17 35 11v23l-43 16Z" fill="var(--wm-rock-side)"/>
+      <path d="m384 184 30 11v22l-30-12Z" fill="var(--wm-rock)"/>
+      <path d="m384 184 38-17 35 11-43 17Z" fill="var(--wm-light-grass)"/>
+      <use href="#wm-stage-tree" x="226" y="185"/>
+      <use href="#wm-stage-tree" x="256" y="186" opacity=".93"/>
+      <use href="#wm-stage-tree" x="424" y="176"/>
+      <use href="#wm-stage-tree" x="466" y="207" transform="translate(68 33) scale(.85)"/>
+      <use href="#wm-stage-tree" x="206" y="270" transform="translate(53 68) scale(.75)"/>
+      <path d="m242 277 32-13 28 10-33 14Z" fill="var(--wm-grass)" opacity=".76"/>
+      <path d="m414 270 27-12 23 7-26 13Z" fill="var(--wm-grass)"/>
+      <path d="m260 259 22-9 18 7-22 9Z" fill="#7e624e"/>
+      <path d="m260 259 18 7v14l-18-6Zm18 7 22-9v14l-22 9Z" fill="#4a3733"/>
+      <path d="m258 254 24-12 21 9-23 12Z" fill="#d0aa81"/>
+      <path d="M286 268l7-3v7l-7 3Z" fill="#ffd99b"/>
+      <g class="wm-scene-winter">
+        <path d="m192 195 51-21 34 11-54 23Z M384 184l38-17 35 11-43 17Z M170 247l38-16 35 13-40 18Z M439 257l61-24 10 11-42 18Z" fill="#dbedff" fill-opacity=".72"/>
+        <path d="M94 132h1m92-32h1m178 13h1m43 27h1m77 11h1m26 30h1m-195-84h1m-194 60h1m85-105h1m-15 225h1m201-22h1" fill="none" stroke="#e4f2ff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <g class="wm-scene-layer" data-wm-layer="full">
+        <path d="M177 133h17l49 38" stroke="var(--wm-accent)" stroke-opacity=".72" fill="none"/>
+        <g transform="translate(33 77)">
+          <rect x="3" y="5" width="143" height="112" rx="8" fill="#080f1c" opacity=".55"/>
+          <rect width="143" height="112" rx="8" fill="#142234" stroke="var(--wm-accent)" stroke-opacity=".7"/>
+          <path d="M0 26h143M32 26v86" fill="none" stroke="#465b76"/>
+          <rect x="11" y="9" width="51" height="7" rx="2" fill="var(--wm-accent)"/>
+          <path d="M103 12h26" stroke="#6e829d" stroke-width="2"/>
+          <path d="M11 41h10m-10 15h10m-10 15h10m-10 15h10" stroke="#8a9eb7" stroke-width="3" stroke-linecap="round"/>
+          <rect x="42" y="35" width="90" height="24" rx="3" fill="#24354c"/>
+          <rect x="42" y="67" width="90" height="32" rx="3" fill="#24354c"/>
+          <path d="M50 46h24m-24 33h14m-14 11h37" stroke="#b6c8df" stroke-width="3" stroke-linecap="round"/>
+          <path d="M105 46h17m-23 42h23" stroke="var(--wm-accent)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="112" cy="88" r="4" fill="var(--wm-accent)"/>
+        </g>
+        <g transform="translate(482 240)"><rect width="116" height="54" rx="6" fill="#132135" stroke="#647c99"/><path d="M11 13h53m-53 10h38" stroke="#b4c6de" stroke-width="3" stroke-linecap="round"/><path d="M11 39h92m-92 0h49" stroke="var(--wm-accent)" stroke-width="3" stroke-linecap="round"/><circle cx="61" cy="39" r="4" fill="var(--wm-accent)"/></g>
+      </g>
+      <g class="wm-scene-layer" data-wm-layer="native">
+        <path d="M317 128v12m0 8v12m-16-16h12m8 0h12" stroke="var(--wm-accent)" stroke-width="2.5" stroke-linecap="round"/>
+        <g transform="translate(46 116)"><rect width="116" height="39" rx="7" fill="#102535" stroke="var(--wm-accent)" stroke-opacity=".7"/><path d="M44 13h54m-54 12h34" stroke="#bdd2dd" stroke-width="3" stroke-linecap="round"/><rect x="12" y="11" width="16" height="16" rx="3" fill="var(--wm-accent)"/><path d="M17 19h6m-3-3v6" stroke="#163347" stroke-width="1.5"/></g>
+        <g transform="translate(271 330)"><rect width="126" height="35" rx="7" fill="#102032" fill-opacity=".92" stroke="var(--wm-accent)"/><path d="M36 8v19m27-19v19m27-19v19" stroke="#607c94"/><rect x="4" y="4" width="27" height="27" rx="4" fill="var(--wm-accent)" fill-opacity=".3"/><path d="M13 21l8-8 5 5-8 8Zm36-6h8v8h-8Zm30 0h8v8h-8Zm29 0h8v8h-8Z" fill="var(--wm-accent)"/></g>
+      </g>
+      <g class="wm-scene-layer" data-wm-layer="visual">
+        <path d="M107 202l18-4h97m266-2h49l16-7m-313 18h73m74-48h92m-188 9h52" fill="none" stroke="var(--wm-accent)" stroke-width="2" stroke-linecap="round" stroke-opacity=".53"/>
+        <path d="M161 159v10m-5-5h10 M523 149v12m-6-6h12 M319 110v12m-6-6h12 M226 132v8m-4-4h8 M547 227v10m-5-5h10" stroke="var(--wm-orb)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="305" cy="169" r="3" fill="var(--wm-accent)"/><circle cx="491" cy="191" r="2" fill="var(--wm-accent)"/><circle cx="192" cy="147" r="2" fill="var(--wm-orb)"/>
+        <g transform="translate(499 274)"><rect width="88" height="34" rx="6" fill="#251c36" stroke="var(--wm-accent)" stroke-opacity=".74"/><circle cx="17" cy="17" r="6" fill="var(--wm-orb)"/><circle cx="35" cy="17" r="6" fill="var(--wm-accent)"/><circle cx="53" cy="17" r="6" fill="var(--wm-grass)"/><circle cx="71" cy="17" r="6" fill="var(--wm-water-hi)"/></g>
+      </g>
+    </svg>
+    <div class="wm-workbench-stamp" aria-hidden="true">КОНЦЕПТ<span>01 / 03</span></div>
+  </div>
+  <div class="wm-workbench-tabs" role="tablist" aria-label="Выбрать версию для просмотра" hidden>
+    <button type="button" role="tab" id="wm-tab-full" aria-controls="wm-desc-full" aria-selected="true" data-wm-edition="full">Расширенная</button>
+    <button type="button" role="tab" id="wm-tab-native" aria-controls="wm-desc-native" aria-selected="false" tabindex="-1" data-wm-edition="native">Компактная</button>
+    <button type="button" role="tab" id="wm-tab-visual" aria-controls="wm-desc-visual" aria-selected="false" tabindex="-1" data-wm-edition="visual">Визуальная</button>
+  </div>
+  <div class="wm-workbench-info">
+    <div id="wm-desc-full" data-wm-panel="full">
+      <h2>Порядок в настройках</h2><p>Разделы, панели параметров и быстрый доступ к частым настройкам.</p>
+    </div>
+    <div id="wm-desc-native" data-wm-panel="native" hidden>
+      <h2>Меньше панелей</h2><p>Компактное меню в игровом стиле. Нужные настройки остаются рядом.</p>
+    </div>
+    <div id="wm-desc-visual" data-wm-panel="visual" hidden>
+      <h2>Свой характер мира</h2><p>Настрой свет, небо и игровые индикаторы, чтобы мир выглядел по-твоему.</p>
+    </div>
+  </div>
+  <figcaption class="wm-workbench-caption">Иллюстрация · не кадр из игры</figcaption>
+</figure>
 </section>
 <section class="field-section" aria-labelledby="home-versions"><div class="field-section-head"><div class="field-kicker">01 / Выбор</div><h2 id="home-versions">Три версии</h2></div><div class="field-card-grid"><article class="field-card field-card-full" id="full"><p class="field-card-meta"><span class="field-coord">01 /</span><span>№19 · тест · 211,3 МБ</span></p><h3>Расширенный интерфейс</h3><p>Больше пространства для настройки. Подходит, если хочешь менять не только вид игры, но и оформление меню, раскладку и горячие клавиши.</p><div class="field-actions"><a class="field-textlink" href="versions.html#full" aria-label="Подробности: Расширенный интерфейс">О версии <span aria-hidden="true">→</span></a></div></article><article class="field-card field-card-native" id="native"><p class="field-card-meta"><span class="field-coord">02 /</span><span>№03 · тест · 59,5 МБ</span></p><h3>Компактный интерфейс</h3><p>Меню и настройки в игровом стиле. Подходит, если нужен более лёгкий файл и удобно менять параметры прямо в игре.</p><div class="field-actions"><a class="field-textlink" href="versions.html#native" aria-label="Подробности: Компактный интерфейс">О версии <span aria-hidden="true">→</span></a></div></article><article class="field-card field-card-visual" id="visual"><p class="field-card-meta"><span class="field-coord">03 /</span><span>№01 · тест · 3,4 МБ</span></p><h3>Визуальная версия</h3><p>Для оформления Minecraft: настрой картинку, прицел и игровые индикаторы без большого набора дополнительных инструментов.</p><div class="field-actions"><a class="field-textlink" href="versions.html#visual" aria-label="Подробности: Визуальная версия">О версии <span aria-hidden="true">→</span></a></div></article></div></section>
 <section class="field-section" aria-labelledby="paths-title"><div class="field-section-head" id="compare-title"><p class="field-kicker">02 / В игре</p><h2 id="paths-title">Что можно настроить</h2></div>
-<div class="field-link-grid"><a href="guide.html#search"><b>Графика</b><span>Туман, освещение, частицы</span></a><a href="interface.html#demo-hud"><b>Игровой экран</b><span>Виджеты, прицел, раскладка</span></a><a href="versions.html"><b>Три версии</b><span>Чем отличаются сборки</span></a><a href="install.html"><b>Первый запуск</b><span>Пошаговая установка</span></a></div></section></main>
+<div class="field-link-grid"><a href="interface.html#demo-hud"><b>Игровой экран</b><span>Виджеты, прицел, раскладка</span></a><a href="versions.html"><b>Три версии</b><span>Чем отличаются сборки</span></a><a href="install.html"><b>Первый запуск</b><span>Пошаговая установка</span></a></div></section></main>
 <footer class="field-footer"><div class="field-wrap"><span>WinMasik · Minecraft Java 1.21.11</span><a href="legal.html">Лицензии и сведения</a><button type="button" class="field-winter" data-winter-toggle aria-pressed="false" hidden>Зимнее оформление</button></div></footer>
 </body></html>

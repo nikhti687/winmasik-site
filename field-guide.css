@@ -37,8 +37,18 @@
 .fg-settings{padding:0;margin:0;display:grid;gap:.45rem}
 .fg-settings>div{border-top:1px solid var(--field-line,#273241);padding:.55rem .1rem}
 .fg-settings dt{font-weight:720}.fg-settings dd{margin:.2rem 0 0}.fg-settings small{display:block;margin-top:.16rem;color:var(--field-primary,#a3adff)}
-.fg-setting-version{margin:.7rem 0 .45rem}.fg-setting-version summary{min-height:44px;display:list-item;padding:.6rem;cursor:pointer;background:var(--field-raised,#151e29);border-radius:.45rem;font-weight:700}
 @media(max-width:850px){.fg-filters{grid-template-columns:1fr;gap:.65rem}.fg-clear{justify-self:start}}
 @media(max-width:570px){.fg-results,.fg-availability{grid-template-columns:1fr}.fg-hero{padding-top:1.25rem}.fg-filter-pair select{padding-inline:.4rem}}
 
-.fg-setting-version summary:focus-visible{outline:2px solid var(--field-mint,#41d7ba);outline-offset:3px}
+.fg-setting-group{margin:.8rem 0 1.15rem}
+.fg-setting-group>p{margin:.25rem 0 .45rem;font-size:.88rem}
+
+/* Setting shares: give the anchor its own real touch target; never overlay the label. */
+.fg-settings>div{border-inline-start:3px solid transparent;padding-inline:.5rem}
+.fg-settings dt{display:flex;justify-content:space-between;align-items:center;gap:.45rem;min-height:44px}
+.fg-settings dt:focus{outline:2px solid var(--field-mint,#41d7ba);outline-offset:2px}
+.fg-setting-link{display:inline-grid;flex:none;place-items:center;min-width:44px;min-height:44px;color:var(--field-primary,#a3adff);border:1px solid var(--field-line,#273241);border-radius:.5rem;text-decoration:none}
+.fg-setting-link:hover{border-color:var(--field-primary,#a3adff)}
+.fg-setting-link:focus-visible{outline:2px solid var(--field-mint,#41d7ba);outline-offset:2px}
+.fg-settings [data-setting-target]{border-inline-start-color:var(--field-mint,#41d7ba);background:var(--field-raised,#151e29);border-radius:.35rem}
+.fg-link-notice{border-inline-start:3px solid var(--field-warn,#ffc86a);padding-inline-start:.6rem;color:var(--field-muted,#9dacbc)}

@@ -6,6 +6,7 @@
 <title>Игровой интерфейс · WinMasik</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="review-theme.css"><script defer src="site.js"></script>
 <link rel="stylesheet" href="field.css"><script defer src="field.js"></script>
+<link rel="stylesheet" href="interface-demo.css"><script defer src="interface-demo.js"></script>
 </head><body class="field-site" data-page="interface">
 <a class="field-skip" href="#main">К содержанию</a>
 <header class="field-header">
@@ -23,28 +24,29 @@
 </header>
 <main id="main" class="field-wrap"><section class="field-interface" id="demo">
 <div class="field-intro"><p class="field-kicker">Интерактивная мастерская</p><h1>Собери свой игровой экран</h1><p class="field-lead">Выбери виджеты для игрового экрана или примерь одну из трёх палитр. Все изменения видны только в этом макете.</p></div>
-<div class="workbench" id="demo-hud"><div class="demo" data-demo data-tone="amber">
+<div class="workbench" id="demo-hud" data-interface-demo data-palette="amber"><div class="demo">
 <div class="demo-bar"><img src="mark.svg" width="32" height="32" alt=""><img src="wordmark.svg" width="98" height="18" alt="WinMasik"><span>ИНТЕРАКТИВНЫЙ МАКЕТ</span></div>
 <div class="demo-grid">
 <div class="demo-nav" role="tablist" aria-label="Разделы интерфейса">
-<button type="button" role="tab" id="tab-visual" aria-selected="true" aria-controls="panel-visual">Графика</button>
-<button type="button" role="tab" id="tab-hud" aria-selected="false" aria-controls="panel-hud" tabindex="-1">Виджеты</button>
+<button type="button" role="tab" id="tab-hud" aria-selected="true" aria-controls="panel-hud">Виджеты</button>
 <button type="button" role="tab" id="tab-style" aria-selected="false" aria-controls="panel-style" tabindex="-1">Оформление</button>
 </div>
 <div class="demo-body">
-<section role="tabpanel" id="panel-visual" aria-labelledby="tab-visual" tabindex="0">
-<h3>Что изменить в мире</h3><p>Открой настройку в справочнике, чтобы узнать, что она меняет и в каких версиях доступна.</p>
-<ul class="feature-list"><li><a href="guide.html#Fog">Туман и дальность →</a></li><li><a href="guide.html#Crosshair">Прицел и его форма →</a></li><li><a href="guide.html?q=графика#search">Найти настройки графики →</a></li></ul></section>
-<section role="tabpanel" id="panel-hud" aria-labelledby="tab-hud" tabindex="0" hidden>
-<h3>Собери HUD</h3><p>Выбери, что будет видно поверх мира. В макете можно включать и выключать виджеты; способы настройки в игре зависят от сборки.</p>
+<section role="tabpanel" id="panel-hud" aria-labelledby="tab-hud" tabindex="0">
+<h3>Что видно в игре</h3><p>Включай и выключай виджеты. Способы настройки в игре могут отличаться в зависимости от версии.</p>
 <div class="controls"><button type="button" data-widget="fps" aria-pressed="true">Кадры/с</button><button type="button" data-widget="coords" aria-pressed="true">Координаты</button><button type="button" data-widget="binds" aria-pressed="true">Привязки</button><button type="button" data-widget="armor" aria-pressed="true">Броня</button><button type="button" data-widget="effects" aria-pressed="true">Эффекты</button><button type="button" data-widget="keys" aria-pressed="true">Клавиши</button></div>
 <p class="inline-status" id="hud-status" role="status">В макете: 6 из 6 виджетов.</p><a class="text-link" href="#hud-preview">К игровому макету</a></section>
 <section role="tabpanel" id="panel-style" aria-labelledby="tab-style" tabindex="0" hidden>
-<h3>Цвет и раскладка</h3><p>Попробуй три акцента. Это варианты оформления макета сайта, а не список тем в каждой сборке.</p>
-<div class="controls" aria-label="Цвет акцента"><button type="button" data-tone="amber" aria-pressed="true">Янтарь</button><button type="button" data-tone="jade" aria-pressed="false">Нефрит</button><button type="button" data-tone="plum" aria-pressed="false">Слива</button></div></section>
+<h3>Цвет игрового экрана</h3><p>Выбери палитру. Она меняет рамку, виджеты и оттенок пейзажа в макете, а не настройки игры.</p>
+<fieldset class="palette-group">
+<legend>Палитра макета</legend>
+<label class="palette-choice"><input type="radio" name="interface-palette" value="amber" checked><span class="palette-sample" aria-hidden="true"></span><span>Янтарь</span><span class="palette-check" aria-hidden="true">✓</span></label>
+<label class="palette-choice"><input type="radio" name="interface-palette" value="jade"><span class="palette-sample" aria-hidden="true"></span><span>Нефрит</span><span class="palette-check" aria-hidden="true">✓</span></label>
+<label class="palette-choice"><input type="radio" name="interface-palette" value="plum"><span class="palette-sample" aria-hidden="true"></span><span>Слива</span><span class="palette-check" aria-hidden="true">✓</span></label>
+</fieldset><a class="text-link" href="#hud-preview">К игровому макету</a></section>
 </div></div></div>
 <div class="hud-preview-area" id="hud-preview"><figure class="game-frame">
-<div class="frame-bar"><img src="mark.svg" alt="" width="28" height="28"><img src="wordmark.svg" alt="WinMasik" width="87" height="16"><span>Схема действия · HUD</span></div>
+<div class="frame-bar"><img src="mark.svg" alt="" width="28" height="28"><img src="wordmark.svg" alt="WinMasik" width="87" height="16"><span class="frame-palette" data-palette-label>Янтарь</span></div>
 <div class="terrain">
 <img class="landscape" src="atlas-valley.webp" width="760" height="470" alt="">
 <div class="hud-card hud-fps" data-preview-widget="fps"><span>◈ КАДРОВ/С</span><strong>120</strong></div>
@@ -54,7 +56,7 @@
 <div class="hud-card hud-effects" data-preview-widget="effects"><span>✦ ЭФФЕКТЫ</span><strong>Скорость II · 1:15</strong></div>
 <div class="hud-card hud-keys" data-preview-widget="keys"><span>▦ НАЖАТИЯ</span><strong><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></strong></div>
 </div>
-<figcaption>Иллюстрация раскладки, не кадр из игры.</figcaption>
+<figcaption>Условный пейзаж и пример раскладки. Это не кадр из игры.</figcaption>
 </figure></div></div></section><div class="field-note"><div><h2>Сохрани раскладку в профиле</h2><p>Оформление и раскладка на сайте сбрасываются при обновлении страницы. Проверь возможности профилей в справочнике.</p></div><a class="field-btn field-secondary" href="guide.html?q=профиль#search">О профилях →</a></div></main>
 <footer class="field-footer"><div class="field-wrap"><span>WinMasik · Minecraft Java 1.21.11</span><a href="legal.html">Лицензии и сведения</a><button type="button" class="field-winter" data-winter-toggle aria-pressed="false" hidden>Зимнее оформление</button></div></footer>
 </body></html>

@@ -1,0 +1,54 @@
+/* Homepage-only illustrative workbench. The season comes from the existing site setting. */
+.wm-workbench {
+  --wm-accent:#aebaff; --wm-sky:#111c2c; --wm-halo:#314674;
+  --wm-orb:#ffd5a1; --wm-orb-glow:#fdaf79; --wm-cloud:#c0d0e9;
+  --wm-ground:#547475; --wm-grass:#7ca58a; --wm-light-grass:#a3c4a0;
+  --wm-rock:#5f6b7b; --wm-rock-side:#495869;
+  --wm-water:#2d6c9e; --wm-water-hi:#87cce1;
+  --wm-tree:#3f6b69; --wm-tree-side:#294951; --wm-tree-tip:#96b99b;
+  min-width:0; margin:0; border:1px solid var(--field-line); border-radius:17px;
+  background:linear-gradient(145deg,#172231,var(--field-surface) 51%);
+  padding:clamp(8px,1.3vw,13px);
+}
+.wm-workbench[data-edition="native"] {
+  --wm-accent:#7ee3ca; --wm-halo:#275259; --wm-orb:#bdeceb; --wm-orb-glow:#72c9bb;
+  --wm-grass:#72ae89; --wm-water:#2b7c8f; --wm-water-hi:#79dbc6;
+}
+.wm-workbench[data-edition="visual"] {
+  --wm-accent:#e8a9ed; --wm-sky:#1c1931; --wm-halo:#663e6b;
+  --wm-orb:#ffb5a2; --wm-orb-glow:#e68aac; --wm-cloud:#efbef0;
+  --wm-ground:#746688; --wm-grass:#9391ac; --wm-light-grass:#beb0bd;
+  --wm-water:#5c58a2; --wm-water-hi:#b8c5f8; --wm-tree:#655780; --wm-tree-side:#453750;
+  --wm-tree-tip:#b294bd;
+}
+:root[data-winter] .wm-workbench {
+  --wm-sky:#15223c; --wm-halo:#3b517f;
+  --wm-ground:#6c8c9f; --wm-grass:#9ab7c8; --wm-light-grass:#d9ecf6;
+  --wm-rock:#6b798f; --wm-rock-side:#516681;
+  --wm-water:#467ba5; --wm-water-hi:#c6eaff;
+  --wm-tree:#527783; --wm-tree-side:#354f64; --wm-tree-tip:#bfdbe9;
+}
+:root[data-winter] .wm-workbench[data-edition="native"] { --wm-halo:#315b69; --wm-water-hi:#a9ebeb }
+:root[data-winter] .wm-workbench[data-edition="visual"] { --wm-halo:#594575; --wm-water-hi:#decdfb; --wm-tree:#637396; --wm-tree-side:#445574 }
+.wm-workbench-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; padding:2px 4px 9px }
+.wm-workbench-head strong { font-size:.94rem; font-weight:690 }
+.wm-workbench-head span { font-size:.76rem; color:var(--field-muted); white-space:nowrap; display:inline-flex; align-items:center; gap:7px }
+.wm-workbench-head i { background:var(--wm-accent); display:inline-block; width:6px; height:6px; border-radius:50% }
+.wm-workbench-stage { position:relative; border:1px solid #495878; border-radius:11px; overflow:hidden; background:var(--wm-sky) }
+.wm-workbench-stage svg { display:block; width:100%; height:auto; aspect-ratio:640/378 }
+.wm-scene-layer:not([data-wm-layer="full"]),.wm-scene-winter { display:none }
+.wm-workbench:not([data-edition="full"]) [data-wm-layer="full"] { display:none }
+.wm-workbench[data-edition="native"] [data-wm-layer="native"],.wm-workbench[data-edition="visual"] [data-wm-layer="visual"],:root[data-winter] .wm-scene-winter { display:inline }
+.wm-workbench-stamp { position:absolute; inset:auto auto 6px 6px; display:flex; gap:6px; align-items:center; background:#0b1524ee; color:#d5e0f2; border:1px solid #71829a; border-radius:5px; padding:2px 5px; font:650 .59rem/1.35 ui-monospace,monospace; letter-spacing:.075em }
+.wm-workbench-stamp span { color:var(--wm-accent) }
+.wm-workbench-tabs { margin-top:9px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px }
+.wm-workbench-tabs button { font-family:inherit; font-size:clamp(.67rem,2.4vw,.87rem); font-weight:650; line-height:1.2; min-width:0; min-height:44px; cursor:pointer; padding:5px 3px; border-radius:6px; border:1px solid #49566b; color:#dae4ee; background:#162133 }
+.wm-workbench-tabs button:focus-visible { outline-offset:1px }
+.wm-workbench-tabs button:hover { border-color:var(--wm-accent) }
+.wm-workbench-tabs button[aria-selected="true"] { border-color:var(--wm-accent); color:#f8f8fe; background:#23334c; box-shadow:inset 0 -2px var(--wm-accent) }
+.wm-workbench-info { padding:9px 5px 3px; min-height:67px }
+.wm-workbench-info h2 { font-size:1.04rem; letter-spacing:-.02em }
+.wm-workbench-info p { margin:3px 0 0; color:var(--field-muted); font-size:.81rem; line-height:1.4 }
+.wm-workbench-caption { border-top:1px solid var(--field-line); margin-top:5px; padding:5px 5px 0; font-size:.72rem; color:var(--field-muted) }
+@media (min-width:800px) { .wm-workbench-info { min-height:65px } .wm-workbench-stamp { bottom:9px; left:9px; font-size:.68rem; padding:4px 7px } }
+@media (prefers-reduced-motion:no-preference) { .wm-workbench-tabs button { transition:background-color .15s ease,border-color .15s ease } }
