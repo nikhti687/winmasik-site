@@ -39,8 +39,8 @@ for (const button of document.querySelectorAll('button[data-speech]')) button.ad
   const box = document.getElementById('voice-result');
   switch(button.dataset.speech) {
     case 'open':
-      document.getElementById('speech-view').textContent = 'Меню WinMasikDLC';
-      box.textContent = 'В макете открыто меню WinMasikDLC.';
+      document.getElementById('speech-view').textContent = 'Меню WinMasik';
+      box.textContent = 'В макете открыто меню WinMasik.';
       break;
     case 'coords':
       document.getElementById('voice-coords').hidden = false;

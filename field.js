@@ -38,42 +38,4 @@
     const hint = document.getElementById('voice-check');
     if (hint && location.hash === '#voice-check') hint.open = true;
   }
-  const range = document.getElementById('field-range');
-  const scene = document.querySelector('[data-comparison]');
-  if (!range || !scene) return;
-  range.closest('.field-range').hidden = false;
-  function cut(value) {
-    const pos = Math.max(0, Math.min(100, Math.round(Number(value))));
-    range.value = String(pos);
-    range.setAttribute('aria-valuetext', `Было: ${pos}%, стало: ${100 - pos}%`);
-    scene.style.setProperty('--cut', pos + '%');
-    scene.querySelector('.field-before-label').hidden = pos < 18;
-    scene.querySelector('.field-after-label').hidden = pos > 82;
-    scene.querySelector('.field-divider').hidden = pos === 0 || pos === 100;
-  }
-  range.addEventListener('input', () => cut(range.value));
-  for (const button of document.querySelectorAll('[data-cut]')) button.addEventListener('click', () => cut(button.dataset.cut));
-  let start;
-  function position(event) {
-    const rect = scene.getBoundingClientRect();
-    cut((event.clientX - rect.left) / rect.width * 100);
-  }
-  scene.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    start={id:event.pointerId,x:event.clientX,y:event.clientY,dragging:false};
-  });
-  scene.addEventListener('pointermove', event => {
-    if (!start || start.id !== event.pointerId) return;
-    const dx=Math.abs(event.clientX-start.x),dy=Math.abs(event.clientY-start.y);
-    if (!start.dragging && Math.max(dx,dy)<6) return;
-    if (!start.dragging && dy>dx) { start=null; return; }
-    if (!start.dragging) { start.dragging=true; scene.setPointerCapture(event.pointerId); }
-    position(event);
-  });
-  scene.addEventListener('pointerup', event => {
-    if (start?.id === event.pointerId) { position(event); start=null; }
-  });
-  scene.addEventListener('pointercancel', () => {start=null;});
-  scene.addEventListener('pointerleave', () => {if (!start?.dragging) start=null;});
-  cut(50);
 })();

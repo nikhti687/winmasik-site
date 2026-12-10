@@ -59,7 +59,6 @@ h1,h2,h3,p{overflow-wrap:break-word}p,.intro{line-height:1.55}.eyebrow{letter-sp
 .module-list a{background:#202f2d;border-color:#485a52}.module-list a[aria-current=true]{border-color:var(--gold);background:#344136}
 #range{height:44px}.stage,.panorama{touch-action:pan-y}
 .stage .terrain-view{background-image:url(atlas-valley.webp)}
-.stage [data-art=fog].after .terrain-view{background-image:url(atlas-valley-fog.webp)}
 .stage [data-art=fog].after .fx{background:none}
 .stage [data-art=crosshair]:not(.after) .fx:before{content:'+';position:absolute;top:50%;left:50%;translate:-50% -50%;font:700 20px/1 system-ui;color:white;text-shadow:0 1px 2px #122}
 .stage .wmv-hud-left{display:none}.stage .wmv-hud-right{left:auto;right:4%;top:24%}

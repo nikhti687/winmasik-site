@@ -29,10 +29,6 @@ main .eyebrow,.owner-content .eyebrow{color:var(--jade)}
 .owner-actions button:disabled{color:var(--muted);opacity:.7;cursor:not-allowed;background:var(--raised)}
 .review-note{margin-top:1rem}
 .review-note h2{font-size:1.2rem;margin:.05rem 0 .45rem}
-.panorama .render-layer{position:absolute;inset:0;background-image:url(fog-illustration.png);background-size:100% 200%;background-repeat:no-repeat;pointer-events:none}
-.panorama .render-before{background-position:center top}
-.panorama .render-after{background-position:center bottom;clip-path:inset(0 0 0 var(--cut,50%))}
-.panorama{aspect-ratio:16/9}
 @media(max-width:680px){
   .review-strip{font-size:.72rem}
   .owner-grid{grid-template-columns:1fr}
